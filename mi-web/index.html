@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>El Rincón de Unay + Pepita IA</title>
+<style>
+@import url('https://googleapis.com');
+:root{--bg:#F4EDE4;--card:#FFFDF9;--side:#FAF4EC;--ac:#D68262;--ac2:#B86748;--gr:#5B7A62;--tx:#382E28;--sf:#6E5D52;--bb:#EFE8DF;--bd:#E6DCD0}
+body.noche{--bg:#231B17;--card:#2E241F;--side:#261D19;--ac:#E08D6B;--ac2:#C87553;--gr:#8CB396;--tx:#F5ECE3;--sf:#C8B8AB;--bb:#3B2E28;--bd:#45362F}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);display:flex;justify-content:center;align-items:center;min-height:100vh;padding:12px}
+.app{width:100%;max-width:960px;height:90vh;background:var(--card);border:1px solid var(--bd);border-radius:24px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 14px 40px rgba(0,0,0,.12)}
+.top{background:var(--ac);color:#fff;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+.top h1{font-family:'Fraunces',serif;font-size:1.3rem}
+.nav{display:flex;gap:6px;flex-wrap:wrap}
+.bt{background:rgba(255,255,255,.22);color:#fff;border:none;padding:7px 13px;border-radius:16px;font-weight:600;cursor:pointer;font-size:.84rem}
+.bt.act,.bt:hover{background:rgba(255,255,255,.42)}
+.body{flex:1;padding:20px;overflow-y:auto;display:flex;flex-direction:column}
+.sec{display:none;height:100%;flex-direction:column}.sec.act{display:flex}
+h2{font-family:'Fraunces',serif;font-size:1.7rem;margin-bottom:8px;color:var(--ac)}
+p{color:var(--sf);line-height:1.55;margin-bottom:12px}
+.tag{display:inline-block;background:var(--side);color:var(--gr);border:1px solid var(--bd);padding:4px 12px;border-radius:20px;font-size:.82rem;font-weight:700;margin-bottom:10px;align-self:flex-start}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px;margin-top:8px}
+.card{background:var(--side);border:1px solid var(--bd);border-radius:18px;padding:18px}
+.card h3{font-family:'Fraunces',serif;margin-bottom:6px}
+.btn{background:var(--ac);color:#fff;border:none;padding:10px 18px;border-radius:20px;font-weight:700;cursor:pointer;font-size:.9rem}
+.btn:hover{background:var(--ac2)}.btn:disabled{opacity:.6}
+input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font-family:inherit;font-size:.93rem;margin-bottom:10px;outline:none}
+.login{margin:auto;background:var(--side);border:1px solid var(--bd);border-radius:22px;padding:24px;width:100%;max-width:350px;text-align:center}
+.info{font-size:.8rem;font-weight:700;padding:6px;border-radius:10px;margin-bottom:10px;background:var(--card);color:var(--gr);border:1px solid var(--bd)}
+.err{color:#C0392B;font-size:.83rem;font-weight:700;margin-bottom:8px;display:none}
+.play{display:none;flex:1;gap:12px;min-height:0}
+.pbox{flex:2.2;display:flex;flex-direction:column;background:var(--side);border:1px solid var(--bd);border-radius:18px;overflow:hidden}
+.phead{padding:9px 14px;border-bottom:1px solid var(--bd);display:flex;justify-content:space-between;align-items:center;font-size:.84rem}
+.pmsgs{flex:1;padding:12px;overflow-y:auto;display:flex;flex-direction:column;gap:9px}
+.msg{max-width:82%;padding:9px 13px;border-radius:15px;line-height:1.4;white-space:pre-wrap;font-size:.91rem}
+.msg.ia{background:var(--bb);align-self:flex-start}.msg.yo{background:var(--ac);color:#fff;align-self:flex-end}
+.msg b{display:block;font-size:.7rem;opacity:.75;margin-bottom:2px}
+.chips{padding:6px 10px 0;display:flex;gap:5px;flex-wrap:wrap}
+.chip{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:4px 9px;border-radius:11px;font-size:.76rem;cursor:pointer}
+.pbar{padding:9px 10px;display:flex;gap:7px}.pbar input{margin:0;border-radius:20px}
+.pmem{flex:1;background:var(--side);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;max-width:240px}
+.mlist{flex:1;overflow-y:auto;font-size:.8rem;display:flex;flex-direction:column;gap:5px;margin-top:7px}
+.mitem{background:var(--card);border:1px solid var(--bd);padding:7px 9px;border-radius:9px}
+.nota{background:var(--side);border:1px solid var(--bd);padding:10px 14px;border-radius:13px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+@media(max-width:700px){.play{flex-direction:column}.pmem{max-width:none;max-height:105px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="top">
+    <h1>☕ El Rincón de Unay</h1>
+    <div class="nav">
+      <button type="button" class="bt act" data-t="inicio">Inicio</button>
+      <button type="button" class="bt" data-t="pepita">💬 Pepita IA</button>
+      <button type="button" class="bt" data-t="proyectos">Proyectos</button>
+      <button type="button" class="bt" data-t="muro">Muro</button>
+      <button type="button" class="bt" id="bTema">🕯️ Noche</button>
+    </div>
+  </div>
+  <div class="body">
+    <div id="inicio" class="sec act">
+      <span class="tag" id="saludo">☕ ¡Hola y bienvenido!</span>
+      <h2>Bienvenido a mi página web</h2>
+      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para hablar con mi asistente virtual con memoria automática.</p>
+      <div class="grid">
+        <div class="card"><h3>🤖 Habla con Pepita</h3><p>Inicia sesión en su pestaña para que recuerde automáticamente todo lo que habléis.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
+        <div class="card"><h3>🕒 Reloj en vivo</h3><p id="reloj" style="font-size:1.4rem;font-weight:700;color:var(--tx)">--:--:--</p><p style="font-size:.82rem;margin:0">Lleida, España</p></div>
+      </div>
+    </div>
+    <div id="pepita" class="sec">
+      <div class="login" id="boxLogin">
+        <h2 style="font-size:1.45rem">☕ Acceso a Pepita IA</h2>
+        <p style="font-size:.85rem">Primera vez crea contraseña; después pide la misma</p>
+        <input id="lUser" placeholder="Nombre de cuenta..." autocomplete="off">
+        <div id="lInfo" class="info">Escribe un nombre para continuar</div>
+        <input id="lPass" type="password" placeholder="Contraseña...">
+        <div id="lErr" class="err">Contraseña incorrecta</div>
+        <button type="button" class="btn" id="bEntrar" style="width:100%">Entrar a Pepita</button>
+      </div>
+      <div class="play" id="boxChat">
+        <div class="pbox">
+          <div class="phead"><span id="pEst" style="color:var(--gr);font-weight:700"></span><button type="button" id="bSalir" class="chip">Cerrar sesión</button></div>
+          <div class="pmsgs" id="pMsgs"></div>
+          <div class="chips">
+            <button type="button" class="chip" data-q="¿Qué hora y día es hoy?">🕒 Hora</button>
+            <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
+            <button type="button" class="chip" data-q="Cuéntame un dato curioso corto">💡 Curiosidad</button>
+          </div>
+          <div class="pbar"><input id="pInp" placeholder="Cuéntale algo a Pepita..."><button type="button" class="btn" id="pBtn">Enviar</button></div>
+        </div>
+        <div class="pmem">
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.88rem;color:var(--ac)">🧠 Memoria Auto</strong><button type="button" id="pLimp" class="chip">Limpiar</button></div>
+          <div class="mlist" id="pRecs"></div>
+        </div>
+      </div>
+    </div>
+    <div id="proyectos" class="sec">
+      <h2>Mis Proyectos</h2>
+      <div class="grid">
+        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual acogedora con cuentas privadas, memoria automática y clima en vivo.</p></div>
+        <div class="card"><h3>🌐 El Rincón de Unay</h3><p>Web interactiva con pestañas instantáneas, muro de visitas y modo noche.</p></div>
+      </div>
+    </div>
+    <div id="muro" class="sec">
+      <h2>Muro de Visitas</h2>
+      <input id="mAut" placeholder="Tu nombre..."><textarea id="mTxt" rows="2" placeholder="Escribe un saludo o idea..."></textarea>
+      <button type="button" class="btn" id="bNota">Publicar</button>
+      <div id="mList" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div>
+<script>
+const CREADOR="Unay",PASS_UNAY="unay1234",MODELO="openai/gpt-oss-120b";
+const $=id=>document.getElementById(id);
+
+function irTab(t){
+  document.querySelectorAll(".bt[data-t]").forEach(b=>b.classList.toggle("act",b.dataset.t===t));
+  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("act",s.id===t));
+}
+document.querySelectorAll(".bt[data-t]").forEach(b=>b.onclick=()=>irTab(b.dataset.t));
+$("irPep").onclick=()=>irTab("pepita");
+
+function tick(){
+  const a=new Date(),h=a.getHours();
+  $("saludo").textContent=h<13?"🌅 ¡Buenos días! Ponte cómodo":h<20?"🌤️ ¡Buenas tardes! Qué alegría verte":"🕯️ ¡Buenas noches! Disfruta de este rincón cálido";
+  $("reloj").textContent=a.toLocaleTimeString("es-ES");
+}
+tick();setInterval(tick,1000);
+
+if(localStorage.getItem("u_tema")==="noche"){document.body.classList.add("noche");$("bTema").textContent="☀️ Día";}
+$("bTema").onclick=()=>{
+  document.body.classList.toggle("noche");
+  const n=document.body.classList.contains("noche");
+  $("bTema").textContent=n?"☀️ Día":"🕯️ Noche";
+  localStorage.setItem("u_tema",n?"noche":"dia");
+};
+
+let notas=JSON.parse(localStorage.getItem("u_notas")||"[]");
+function verNotas(){
+  $("mList").innerHTML=notas.length?notas.map((n,i)=>`<div class="nota"><div><b>${n.a.replace(/</g,"&lt;")}:</b> ${n.t.replace(/</g,"&lt;")}</div><button class="bt" style="background:var(--ac);padding:3px 9px" onclick="delNota(${i})">X</button></div>`).join(""):"<p style='opacity:.6'>Aún no hay mensajes.</p>";
+}
+window.delNota=i=>{notas.splice(i,1);localStorage.setItem("u_notas",JSON.stringify(notas));verNotas();};
+$("bNota").onclick=()=>{
+  const a=$("mAut").value.trim()||"Anónimo",t=$("mTxt").value.trim();
+  if(!t)return;notas.unshift({a,t});localStorage.setItem("u_notas",JSON.stringify(notas));$("mTxt").value="";verNotas();
+};
+verNotas();
+
+let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
+if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
+let user="",soyCreador=false,recs=[],hist=[];
+
+$("lUser").oninput=()=>{
+  const c=$("lUser").value.trim().toLowerCase();$("lErr").style.display="none";
+  $("lInfo").textContent=!c?"Escribe un nombre para continuar":cuentas[c]?"Cuenta existente: pon tu contraseña":"Primera vez: crea una contraseña nueva";
+};
+
+function entrar(){
+  const nom=$("lUser").value.trim(),c=nom.toLowerCase(),p=$("lPass").value;
+  if(!nom||!p){$("lErr").textContent="Rellena nombre y contraseña";$("lErr").style.display="block";return;}
+  if(cuentas[c]){
+    if(cuentas[c].pass!==p){$("lErr").textContent="Contraseña incorrecta";$("lErr").style.display="block";$("lPass").value="";return;}
+    user=cuentas[c].nom;
+  }else{
+    cuentas[c]={nom,pass:p};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));user=nom;
+  }
+  soyCreador=c===CREADOR.toLowerCase();
+  $("boxLogin").style.display="none";$("boxChat").style.display="flex";
+  $("pEst").textContent=(soyCreador?"Creador: ":"Cuenta: ")+user;
+  recs=JSON.parse(localStorage.getItem("p_rec_"+c)||"[]");
+  hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
+  verRecs();$("pMsgs").innerHTML="";
+  hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Recordaré automáticamente todo lo que hablemos.":"¡Hola "+user+"! Soy Pepita, la IA creada por Unay. Recordaré automáticamente lo que me cuentes.","ia");
+}
+$("bEntrar").onclick=entrar;
+$("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
+$("bSalir").onclick=()=>{user="";$("lUser").value="";$("lPass").value="";$("boxChat").style.display="none";$("boxLogin").style.display="block";};
+
+function addMsg(au,tx,cl){
+  const d=document.createElement("div");d.className="msg "+cl;
+  d.innerHTML=`<b>${au}</b>${String(tx).replace(/</g,"&lt;")}`;
+  $("pMsgs").appendChild(d);$("pMsgs").scrollTop=$("pMsgs").scrollHeight;
+}
+function verRecs(){
+  $("pRecs").innerHTML=recs.length?recs.map(r=>`<div class="mitem">• ${String(r).replace(/</g,"&lt;")}</div>`).join(""):"<div style='opacity:.6'>Sin recuerdos aún.</div>";
+}
+$("pLimp").onclick=()=>{if(!user)return;const c=user.toLowerCase();recs=[];hist=[];localStorage.setItem("p_rec_"+c,"[]");localStorage.setItem("p_his_"+c,"[]");verRecs();};
+
+async function getTiempo(ci){
+  try{
+    const g=await fetch("https://open-meteo.com"+encodeURIComponent(ci||"Lleida")+"&count=1&language=es&format=json").then(r=>r.json());
+    const l=g.results?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
+    const w=await fetch(`https://open-meteo.com{l.latitude}&longitude=${l.longitude}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2`).then(r=>r.json());
+    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C, viento ${w.current.wind_speed_10m} km/h. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°, lluvia ${w.daily.precipitation_probability_max[1]}%.`;
+  }catch{return"No pude consultar el tiempo.";}
+}
+async function getWiki(t,id){
+  try{const r=await fetch(`https://${id||"es"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);return r.ok?(await r.json()).extract:"Sin datos.";}catch{return"Error Wiki.";}
+}
+
+const tools=[
+  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}},
+  {type:"function",function:{name:"obtener_hora",description:"Obtiene fecha y hora actual."}},
+  {type:"function",function:{name:"obtener_tiempo",description:"Obtiene clima actual y previsión.",parameters:{type:"object",properties:{ciudad:{type:"string"}},required:["ciudad"]}}},
+  {type:"function",function:{name:"buscar_wikipedia",description:"Busca cultura general en Wikipedia.",parameters:{type:"object",properties:{tema:{type:"string"},idioma:{type:"string"}},required:["tema"]}}}
+];
+
+async function sendPep(){
+  const tx=$("pInp").value.trim();if(!tx||!user)return;
+  const c=user.toLowerCase();$("pInp").value="";$("pBtn").disabled=true;$("pBtn").textContent="...";addMsg(user,tx,"yo");
+  const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
+  const sys=`Te llamas Pepita. Tienes acceso real al clima, hora y Wikipedia. Usa obtener_tiempo si preguntan clima (defecto Lleida). Eres amable, acogedora y multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. Responde en el idioma del usuario. MEMORIA AUTOMÁTICA: Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
+  const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
+  try{
+    const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MODELO,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
+    if(r1.error)throw new Error(r1.error.message);
+    const m=r1.choices[0].message;let fin="";
+    if(m.tool_calls?.length){
+      const d=[];
+      for(const ll of m.tool_calls){
+        const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
+        if(fn==="guardar_recuerdo"){if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}d.push("Guardado: "+ar.dato);}
+        else if(fn==="obtener_hora")d.push("Hoy es "+new Date().toLocaleDateString("es-ES")+" y son las "+new Date().toLocaleTimeString("es-ES"));
+        else if(fn==="obtener_tiempo")d.push(await getTiempo(ar.ciudad));
+        else if(fn==="buscar_wikipedia")d.push(await getWiki(ar.tema,ar.idioma));
+      }
+      const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MODELO,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nDatos:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
+      fin=r2.choices[0].message.content;
+    }else fin=m.content;
+    const limpio=(fin||"").replace(/[*#]/g,"").trim();
+    addMsg("Pepita",limpio,"ia");
+    hist.push({role:"user",content:`[${user}]: ${tx}`},{role:"assistant",content:limpio});
+    hist=hist.slice(-24);localStorage.setItem("p_his_"+c,JSON.stringify(hist));
+  }catch(e){addMsg("Pepita","Aviso: "+e.message,"ia");}
+  $("pBtn").disabled=false;$("pBtn").textContent="Enviar";$("pInp").focus();
+}
+$("pBtn").onclick=sendPep;
+$("pInp").onkeydown=e=>{if(e.key==="Enter")sendPep();};
+document.querySelectorAll(".chip[data-q]").forEach(c=>c.onclick=()=>{$("pInp").value=c.dataset.q;sendPep();});
+</script>
+</body>
+</html>
