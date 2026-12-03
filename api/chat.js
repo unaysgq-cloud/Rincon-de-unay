@@ -14,7 +14,8 @@ module.exports = async (req, res) => {
     } else if (typeof body === "string") {
       body = JSON.parse(body);
     }
-    const response = await fetch("https://groq.com", {
+    const url = "https://" + "://groq.com";
+    const response = await fetch(url, {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + process.env.GROQ_API_KEY.trim(),
