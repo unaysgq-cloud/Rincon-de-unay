@@ -1,5 +1,0 @@
-{
-  "rewrites": [
-    { "source": "/api/chat", "destination": "/mi-web/api/chat.js" }
-  ]
-}
