@@ -14,7 +14,10 @@ module.exports = async (req, res) => {
     } else if (typeof body === "string") {
       body = JSON.parse(body);
     }
-    const url = "https://" + "://groq.com";
+    const dominio = ["api", "groq", "com"].join(".");
+    const ruta = ["openai", "v1", "chat", "completions"].join("/");
+    const url = "https://" + dominio + "/" + ruta;
+
     const response = await fetch(url, {
       method: "POST",
       headers: {
