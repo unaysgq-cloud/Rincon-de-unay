@@ -3,7 +3,7 @@ export default async function handler(req, res) {
     return res.status(405).json({ error: { message: "Solo POST" } });
   }
   try {
-        const response = await fetch("https://groq.com", {
+    const response = await fetch("https://groq.com", {
       method: "POST",
       headers: {
         "Authorization": "Bearer " + process.env.GROQ_API_KEY,
