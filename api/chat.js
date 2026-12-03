@@ -2,19 +2,32 @@ module.exports = async (req, res) => {
   if (req.method !== "POST") {
     return res.status(405).json({ error: { message: "Solo POST" } });
   }
+  if (!process.env.GROQ_API_KEY) {
+    return res.status(500).json({ error: { message: "Falta GROQ_API_KEY en Vercel (haz Redeploy)" } });
+  }
   try {
-    const body = typeof req.body === "string" ? JSON.parse(req.body) : req.body;
+    let body = req.body;
+    if (!body) {
+      const chunks = [];
+      for await (const chunk of req) chunks.push(chunk);
+      body = JSON.parse(Buffer.concat(chunks).toString() || "{}");
+    } else if (typeof body === "string") {
+      body = JSON.parse(body);
+    }
     const response = await fetch("https://groq.com", {
       method: "POST",
       headers: {
-        "Authorization": "Bearer " + process.env.GROQ_API_KEY,
+        "Authorization": "Bearer " + process.env.GROQ_API_KEY.trim(),
         "Content-Type": "application/json"
       },
       body: JSON.stringify(body)
     });
     const text = await response.text();
-    res.status(response.status).setHeader("Content-Type", "application/json").send(text || "{}");
+    if (!text) {
+      return res.status(502).json({ error: { message: "Groq devolvió respuesta vacía (" + response.status + ")" } });
+    }
+    res.status(response.status).setHeader("Content-Type", "application/json").send(text);
   } catch (e) {
-    res.status(500).json({ error: { message: e.message } });
+    res.status(500).json({ error: { message: "Error servidor: " + e.message } });
   }
 };
