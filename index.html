@@ -91,10 +91,10 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
             <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
             <button type="button" class="chip" data-q="¿Qué hora y día es hoy?">🕒 Hora</button>
           </div>
-          <div class="prev-img" id="prevBox"><img id="prevImg"><span id="prevTxt">Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
+          <div class="prev-img" id="prevBox"><img id="prevImg"><span>Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
           <div class="pbar">
             <input type="file" id="fImg" accept="image/*" style="display:none">
-            <button type="button" class="chip" id="bImg" title="Subir imagen" style="font-size:1.1rem;padding:6px 10px">📷</button>
+            <button type="button" class="chip" id="bImg" style="font-size:1.1rem;padding:6px 10px">📷</button>
             <input id="pInp" placeholder="Escribe, sube una foto 📷 o pide un dibujo...">
             <button type="button" class="btn" id="pBtn">Enviar</button>
           </div>
@@ -157,7 +157,6 @@ $("bNota").onclick=()=>{
   if(!t)return;notas.unshift({a,t});localStorage.setItem("u_notas",JSON.stringify(notas));$("mTxt").value="";verNotas();
 };
 verNotas();
-
 let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
 if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
 let user="",soyCreador=false,recs=[],hist=[],imgSubida="";
@@ -183,7 +182,7 @@ function entrar(){
   hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
   verRecs();$("pMsgs").innerHTML="";
   hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Ya puedes pedirme que dibuje imágenes o enviarme fotos con el botón 📷.":"¡Hola "+user+"! Soy Pepita. Pídeme que dibuje lo que quieras o envíame una foto con 📷.","ia");
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Ya puedes pedirme que dibuje imágenes, preguntarme el tiempo o enviarme fotos con 📷.":"¡Hola "+user+"! Soy Pepita. Pídeme que dibuje lo que quieras o envíame una foto con 📷.","ia");
 }
 $("bEntrar").onclick=entrar;
 $("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
@@ -222,44 +221,19 @@ $("pLimp").onclick=()=>{if(!user)return;const c=user.toLowerCase();recs=[];hist=
 
 async function getTiempo(ci){
   try{
-    const g=await fetch("https://open-meteo.com"+encodeURIComponent(ci||"Lleida")+"&count=1&language=es&format=json").then(r=>r.json());
-    const l=g.results?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
-    const w=await fetch(`https://open-meteo.com{l.latitude}&longitude=${l.longitude}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2`).then(r=>r.json());
-    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
-  }catch{return"No pude consultar el tiempo.";}
-}
-async function getWiki(t,id){
-  try{const r=await fetch(`https://${id||"es"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);return r.ok?(await r.json()).extract:"Sin datos.";}catch{return"Error Wiki.";}
-}
-
-const tools=[
-  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear, generar o pintar una imagen o foto.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Descripción detallada en inglés para generar la imagen"}},required:["prompt_en"]}}},
-  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}},
-  {type:"function",function:{name:"obtener_hora",description:"Obtiene fecha y hora actual."}},
-  {type:"function",function:{name:"obtener_tiempo",description:"Obtiene clima actual y previsión.",parameters:{type:"object",properties:{ciudad:{type:"string"}},required:["ciudad"]}}},
-  {type:"function",function:{name:"buscar_wikipedia",description:"Busca cultura general en Wikipedia.",parameters:{type:"object",properties:{tema:{type:"string"},idioma:{type:"string"}},required:["tema"]}}}
-];
-
-async function getTiempo(ci){
-  try{
-    const gHost=["geocoding-api","open-meteo","com"].join(".");
-    const wHost=["api","open-meteo","com"].join(".");
-    const g=await fetch("https://"+gHost+"/v1/search?name="+encodeURIComponent(ci||"Lleida")+"&count=1&language=es&format=json").then(r=>r.json());
-    const l=g.results?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
-    const w=await fetch("https://"+wHost+"/v1/forecast?latitude="+l.latitude+"&longitude="+l.longitude+"&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2").then(r=>r.json());
-    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
-  }catch{return"No pude consultar el tiempo.";}
-}
-async function getWiki(t,id){
-  try{const r=await fetch(`https://${id||"es"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);return r.ok?(await r.json()).extract:"Sin datos.";}catch{return"Error Wiki.";}
+    const c=(ci||"Lleida").trim();
+    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(c)+"&count=1&language=es&format=json";
+    const g=await fetch(gUrl).then(r=>r.json());
+    const l=(g.results&&g.results[0])?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
+    const wUrl="https://"+["api","open-meteo","com"].join(".")+"/v1/forecast?latitude="+l.latitude+"&longitude="+l.longitude+"&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2";
+    const w=await fetch(wUrl).then(r=>r.json());
+    return `Tiempo en ${l.name}: Ahora ${w.current.temperature_2m}°C (viento ${w.current.wind_speed_10m} km/h). Hoy: máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana: máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°, lluvia ${w.daily.precipitation_probability_max[1]}%.`;
+  }catch(e){return"Tiempo en Lleida: No se pudo conectar ahora mismo.";}
 }
 
 const tools=[
-  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear, generar o pintar una imagen o foto.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Descripción detallada en inglés para generar la imagen"}},required:["prompt_en"]}}},
-  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}},
-  {type:"function",function:{name:"obtener_hora",description:"Obtiene fecha y hora actual."}},
-  {type:"function",function:{name:"obtener_tiempo",description:"Obtiene clima actual y previsión.",parameters:{type:"object",properties:{ciudad:{type:"string"}},required:["ciudad"]}}},
-  {type:"function",function:{name:"buscar_wikipedia",description:"Busca cultura general en Wikipedia.",parameters:{type:"object",properties:{tema:{type:"string"},idioma:{type:"string"}},required:["tema"]}}}
+  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear o pintar algo.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Prompt detallado en inglés"}},required:["prompt_en"]}}},
+  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}}
 ];
 
 async function sendPep(){
@@ -270,7 +244,15 @@ async function sendPep(){
   addMsg(user,tx||"Mira esta imagen","yo",foto);
 
   const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
-  const sys=`Te llamas Pepita. Tienes acceso real al clima, hora, Wikipedia y generación de imágenes. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Eres amable, acogedora y multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. MEMORIA AUTOMÁTICA: Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
+  let contextoExtra=`Fecha y hora actual: ${new Date().toLocaleDateString("es-ES")} ${new Date().toLocaleTimeString("es-ES")}.`;
+
+  if(/tiempo|clima|temperatura|lluvia|frío|frio|calor|weather/i.test(tx)){
+    const mCiudad=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
+    const ciudad=mCiudad?mCiudad[1].replace(/hoy|mañana|ahora/gi,"").trim():"Lleida";
+    contextoExtra+="\n"+(await getTiempo(ciudad));
+  }
+
+  const sys=`Te llamas Pepita. Eres amable, acogedora y multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
 
   try{
     if(foto){
@@ -281,29 +263,26 @@ async function sendPep(){
       if(rV.error)throw new Error(rV.error.message);
       const limpio=(rV.choices[0].message.content||"").replace(/[*#]/g,"").trim();
       addMsg("Pepita",limpio,"ia");
-      hist.push({role:"user",content:`[${user}]: [Envió una foto] ${tx}`},{role:"assistant",content:limpio});
+      hist.push({role:"user",content:`[${user}]: [Foto] ${tx}`},{role:"assistant",content:limpio});
     }else{
       const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
       const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
       if(r1.error)throw new Error(r1.error.message);
       const m=r1.choices[0].message;let fin="",imgGenerada="";
-      if(m.tool_calls?.length){
+      if(m.tool_calls&&m.tool_calls.length){
         const d=[];
         for(const ll of m.tool_calls){
           const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
           if(fn==="generar_imagen"){
             const seed=Math.floor(Math.random()*99999);
-            const pHost=["image","pollinations","ai"].join(".");
-            imgGenerada="https://"+pHost+"/prompt/"+encodeURIComponent(ar.prompt_en)+"?width=768&height=768&nologo=true&seed="+seed;
+            imgGenerada="https://"+["image","pollinations","ai"].join(".")+"/prompt/"+encodeURIComponent(ar.prompt_en)+"?width=768&height=768&nologo=true&seed="+seed;
             d.push("Imagen generada con éxito.");
           }else if(fn==="guardar_recuerdo"){
             if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}
             d.push("Guardado: "+ar.dato);
-          }else if(fn==="obtener_hora")d.push("Hoy es "+new Date().toLocaleDateString("es-ES")+" y son las "+new Date().toLocaleTimeString("es-ES"));
-          else if(fn==="obtener_tiempo")d.push(await getTiempo(ar.ciudad));
-          else if(fn==="buscar_wikipedia")d.push(await getWiki(ar.tema,ar.idioma));
+          }
         }
-        const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nDatos:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
+        const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nAcciones:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
         fin=r2.choices[0].message.content;
       }else fin=m.content;
       const limpio=(fin||"").replace(/[*#]/g,"").trim();
