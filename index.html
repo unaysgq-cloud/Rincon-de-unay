@@ -2,7 +2,7 @@
 <html lang="es">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
-<title>El Rincón de Unay + Pepita IA</title> 
+<title>Pepita IA + El Rincón de Unay</title>
 <style>
 @import url('https://googleapis.com');
 :root{--bg:#F4EDE4;--card:#FFFDF9;--side:#FAF4EC;--ac:#D68262;--ac2:#B86748;--gr:#5B7A62;--tx:#382E28;--sf:#6E5D52;--bb:#EFE8DF;--bd:#E6DCD0}
@@ -36,9 +36,12 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
 .msg{max-width:82%;padding:9px 13px;border-radius:15px;line-height:1.4;white-space:pre-wrap;font-size:.91rem}
 .msg.ia{background:var(--bb);align-self:flex-start}.msg.yo{background:var(--ac);color:#fff;align-self:flex-end}
 .msg b{display:block;font-size:.7rem;opacity:.75;margin-bottom:2px}
+.msg img{max-width:100%;max-height:260px;border-radius:12px;margin-top:6px;display:block}
 .chips{padding:6px 10px 0;display:flex;gap:5px;flex-wrap:wrap}
 .chip{background:var(--card);color:var(--tx);border:1px solid var(--bd);padding:4px 9px;border-radius:11px;font-size:.76rem;cursor:pointer}
-.pbar{padding:9px 10px;display:flex;gap:7px}.pbar input{margin:0;border-radius:20px}
+.prev-img{padding:6px 12px 0;display:none;align-items:center;gap:8px;font-size:.8rem}
+.prev-img img{height:44px;border-radius:8px;border:1px solid var(--bd)}
+.pbar{padding:9px 10px;display:flex;gap:7px;align-items:center}.pbar input{margin:0;border-radius:20px}
 .pmem{flex:1;background:var(--side);border:1px solid var(--bd);border-radius:18px;padding:12px;display:flex;flex-direction:column;max-width:240px}
 .mlist{flex:1;overflow-y:auto;font-size:.8rem;display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .mitem{background:var(--card);border:1px solid var(--bd);padding:7px 9px;border-radius:9px}
@@ -62,9 +65,9 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
     <div id="inicio" class="sec act">
       <span class="tag" id="saludo">☕ ¡Hola y bienvenido!</span>
       <h2>Bienvenido a mi página web</h2>
-      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para hablar con mi asistente virtual con memoria automática.</p>
+      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para chatear, pedirle que dibuje imágenes o subir tus propias fotos.</p>
       <div class="grid">
-        <div class="card"><h3>🤖 Habla con Pepita</h3><p>Inicia sesión en su pestaña para que recuerde automáticamente todo lo que habléis.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
+        <div class="card"><h3>🤖 Habla y crea con Pepita</h3><p>Pídele que cree imágenes ("dibuja un gato astronauta") o sube una foto con 📷 para que la analice.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
         <div class="card"><h3>🕒 Reloj en vivo</h3><p id="reloj" style="font-size:1.4rem;font-weight:700;color:var(--tx)">--:--:--</p><p style="font-size:.82rem;margin:0">Lleida, España</p></div>
       </div>
     </div>
@@ -83,11 +86,17 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
           <div class="phead"><span id="pEst" style="color:var(--gr);font-weight:700"></span><button type="button" id="bSalir" class="chip">Cerrar sesión</button></div>
           <div class="pmsgs" id="pMsgs"></div>
           <div class="chips">
-            <button type="button" class="chip" data-q="¿Qué hora y día es hoy?">🕒 Hora</button>
+            <button type="button" class="chip" data-q="Dibuja una cabaña acogedora en el bosque al atardecer">🎨 Crear imagen</button>
             <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
-            <button type="button" class="chip" data-q="Cuéntame un dato curioso corto">💡 Curiosidad</button>
+            <button type="button" class="chip" data-q="¿Qué hora y día es hoy?">🕒 Hora</button>
           </div>
-          <div class="pbar"><input id="pInp" placeholder="Cuéntale algo a Pepita..."><button type="button" class="btn" id="pBtn">Enviar</button></div>
+          <div class="prev-img" id="prevBox"><img id="prevImg"><span id="prevTxt">Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
+          <div class="pbar">
+            <input type="file" id="fImg" accept="image/*" style="display:none">
+            <button type="button" class="chip" id="bImg" title="Subir imagen" style="font-size:1.1rem;padding:6px 10px">📷</button>
+            <input id="pInp" placeholder="Escribe, sube una foto 📷 o pide un dibujo...">
+            <button type="button" class="btn" id="pBtn">Enviar</button>
+          </div>
         </div>
         <div class="pmem">
           <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.88rem;color:var(--ac)">🧠 Memoria Auto</strong><button type="button" id="pLimp" class="chip">Limpiar</button></div>
@@ -98,7 +107,7 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
     <div id="proyectos" class="sec">
       <h2>Mis Proyectos</h2>
       <div class="grid">
-        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual acogedora con cuentas privadas, memoria automática y clima en vivo.</p></div>
+        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual con generación de imágenes, visión por foto, memoria automática y clima.</p></div>
         <div class="card"><h3>🌐 El Rincón de Unay</h3><p>Web interactiva con pestañas instantáneas, muro de visitas y modo noche.</p></div>
       </div>
     </div>
@@ -111,7 +120,8 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
   </div>
 </div>
 <script>
-const CREADOR="Unay",PASS_UNAY="unay1234",MODELO="openai/gpt-oss-120b";
+const CREADOR="Unay",PASS_UNAY="unay1234";
+const MOD_TXT="openai/gpt-oss-120b",MOD_VIS="meta-llama/llama-4-scout-17b-16e-instruct";
 const $=id=>document.getElementById(id);
 
 function irTab(t){
@@ -149,7 +159,7 @@ verNotas();
 
 let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
 if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
-let user="",soyCreador=false,recs=[],hist=[];
+let user="",soyCreador=false,recs=[],hist=[],imgSubida="";
 
 $("lUser").oninput=()=>{
   const c=$("lUser").value.trim().toLowerCase();$("lErr").style.display="none";
@@ -172,15 +182,36 @@ function entrar(){
   hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
   verRecs();$("pMsgs").innerHTML="";
   hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Recordaré automáticamente todo lo que hablemos.":"¡Hola "+user+"! Soy Pepita, la IA creada por Unay. Recordaré automáticamente lo que me cuentes.","ia");
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Ya puedes pedirme que dibuje imágenes o enviarme fotos con el botón 📷.":"¡Hola "+user+"! Soy Pepita. Pídeme que dibuje lo que quieras o envíame una foto con 📷.","ia");
 }
 $("bEntrar").onclick=entrar;
 $("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
 $("bSalir").onclick=()=>{user="";$("lUser").value="";$("lPass").value="";$("boxChat").style.display="none";$("boxLogin").style.display="block";};
 
-function addMsg(au,tx,cl){
+$("bImg").onclick=()=>$("fImg").click();
+$("delImg").onclick=()=>{imgSubida="";$("fImg").value="";$("prevBox").style.display="none";};
+$("fImg").onchange=e=>{
+  const file=e.target.files[0];if(!file)return;
+  const rd=new FileReader();
+  rd.onload=ev=>{
+    const im=new Image();
+    im.onload=()=>{
+      const cv=document.createElement("canvas"),max=800;
+      let w=im.width,h=im.height;
+      if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}
+      cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);
+      imgSubida=cv.toDataURL("image/jpeg",0.8);
+      $("prevImg").src=imgSubida;$("prevBox").style.display="flex";
+    };
+    im.src=ev.target.result;
+  };
+  rd.readAsDataURL(file);
+};
+
+function addMsg(au,tx,cl,imgUrl){
   const d=document.createElement("div");d.className="msg "+cl;
   d.innerHTML=`<b>${au}</b>${String(tx).replace(/</g,"&lt;")}`;
+  if(imgUrl){const im=document.createElement("img");im.src=imgUrl;im.alt="Imagen";d.appendChild(im);}
   $("pMsgs").appendChild(d);$("pMsgs").scrollTop=$("pMsgs").scrollHeight;
 }
 function verRecs(){
@@ -193,7 +224,7 @@ async function getTiempo(ci){
     const g=await fetch("https://open-meteo.com"+encodeURIComponent(ci||"Lleida")+"&count=1&language=es&format=json").then(r=>r.json());
     const l=g.results?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
     const w=await fetch(`https://open-meteo.com{l.latitude}&longitude=${l.longitude}&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2`).then(r=>r.json());
-    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C, viento ${w.current.wind_speed_10m} km/h. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°, lluvia ${w.daily.precipitation_probability_max[1]}%.`;
+    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
   }catch{return"No pude consultar el tiempo.";}
 }
 async function getWiki(t,id){
@@ -201,6 +232,29 @@ async function getWiki(t,id){
 }
 
 const tools=[
+  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear, generar o pintar una imagen o foto.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Descripción detallada en inglés para generar la imagen"}},required:["prompt_en"]}}},
+  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}},
+  {type:"function",function:{name:"obtener_hora",description:"Obtiene fecha y hora actual."}},
+  {type:"function",function:{name:"obtener_tiempo",description:"Obtiene clima actual y previsión.",parameters:{type:"object",properties:{ciudad:{type:"string"}},required:["ciudad"]}}},
+  {type:"function",function:{name:"buscar_wikipedia",description:"Busca cultura general en Wikipedia.",parameters:{type:"object",properties:{tema:{type:"string"},idioma:{type:"string"}},required:["tema"]}}}
+];
+
+async function getTiempo(ci){
+  try{
+    const gHost=["geocoding-api","open-meteo","com"].join(".");
+    const wHost=["api","open-meteo","com"].join(".");
+    const g=await fetch("https://"+gHost+"/v1/search?name="+encodeURIComponent(ci||"Lleida")+"&count=1&language=es&format=json").then(r=>r.json());
+    const l=g.results?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
+    const w=await fetch("https://"+wHost+"/v1/forecast?latitude="+l.latitude+"&longitude="+l.longitude+"&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2").then(r=>r.json());
+    return `Tiempo en ${l.name}: ${w.current.temperature_2m}°C. Hoy máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
+  }catch{return"No pude consultar el tiempo.";}
+}
+async function getWiki(t,id){
+  try{const r=await fetch(`https://${id||"es"}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(t)}`);return r.ok?(await r.json()).extract:"Sin datos.";}catch{return"Error Wiki.";}
+}
+
+const tools=[
+  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear, generar o pintar una imagen o foto.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Descripción detallada en inglés para generar la imagen"}},required:["prompt_en"]}}},
   {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}},
   {type:"function",function:{name:"obtener_hora",description:"Obtiene fecha y hora actual."}},
   {type:"function",function:{name:"obtener_tiempo",description:"Obtiene clima actual y previsión.",parameters:{type:"object",properties:{ciudad:{type:"string"}},required:["ciudad"]}}},
@@ -208,30 +262,53 @@ const tools=[
 ];
 
 async function sendPep(){
-  const tx=$("pInp").value.trim();if(!tx||!user)return;
-  const c=user.toLowerCase();$("pInp").value="";$("pBtn").disabled=true;$("pBtn").textContent="...";addMsg(user,tx,"yo");
+  const tx=$("pInp").value.trim(),foto=imgSubida;
+  if((!tx&&!foto)||!user)return;
+  const c=user.toLowerCase();
+  $("pInp").value="";$("delImg").click();$("pBtn").disabled=true;$("pBtn").textContent="...";
+  addMsg(user,tx||"Mira esta imagen","yo",foto);
+
   const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
-  const sys=`Te llamas Pepita. Tienes acceso real al clima, hora y Wikipedia. Usa obtener_tiempo si preguntan clima (defecto Lleida). Eres amable, acogedora y multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. Responde en el idioma del usuario. MEMORIA AUTOMÁTICA: Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
-  const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
+  const sys=`Te llamas Pepita. Tienes acceso real al clima, hora, Wikipedia y generación de imágenes. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Eres amable, acogedora y multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. MEMORIA AUTOMÁTICA: Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
+
   try{
-    const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MODELO,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
-    if(r1.error)throw new Error(r1.error.message);
-    const m=r1.choices[0].message;let fin="";
-    if(m.tool_calls?.length){
-      const d=[];
-      for(const ll of m.tool_calls){
-        const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
-        if(fn==="guardar_recuerdo"){if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}d.push("Guardado: "+ar.dato);}
-        else if(fn==="obtener_hora")d.push("Hoy es "+new Date().toLocaleDateString("es-ES")+" y son las "+new Date().toLocaleTimeString("es-ES"));
-        else if(fn==="obtener_tiempo")d.push(await getTiempo(ar.ciudad));
-        else if(fn==="buscar_wikipedia")d.push(await getWiki(ar.tema,ar.idioma));
-      }
-      const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MODELO,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nDatos:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
-      fin=r2.choices[0].message.content;
-    }else fin=m.content;
-    const limpio=(fin||"").replace(/[*#]/g,"").trim();
-    addMsg("Pepita",limpio,"ia");
-    hist.push({role:"user",content:`[${user}]: ${tx}`},{role:"assistant",content:limpio});
+    if(foto){
+      const rV=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
+        model:MOD_VIS,
+        messages:[{role:"user",content:[{type:"text",text:`Eres Pepita, amable y sin usar asteriscos. ${trato} Responde en el idioma del usuario a esto sobre la imagen: ${tx||"¿Qué ves en esta imagen?"}`},{type:"image_url",image_url:{url:foto}}]}]
+      })}).then(r=>r.json());
+      if(rV.error)throw new Error(rV.error.message);
+      const limpio=(rV.choices[0].message.content||"").replace(/[*#]/g,"").trim();
+      addMsg("Pepita",limpio,"ia");
+      hist.push({role:"user",content:`[${user}]: [Envió una foto] ${tx}`},{role:"assistant",content:limpio});
+    }else{
+      const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
+      const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
+      if(r1.error)throw new Error(r1.error.message);
+      const m=r1.choices[0].message;let fin="",imgGenerada="";
+      if(m.tool_calls?.length){
+        const d=[];
+        for(const ll of m.tool_calls){
+          const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
+          if(fn==="generar_imagen"){
+            const seed=Math.floor(Math.random()*99999);
+            const pHost=["image","pollinations","ai"].join(".");
+            imgGenerada="https://"+pHost+"/prompt/"+encodeURIComponent(ar.prompt_en)+"?width=768&height=768&nologo=true&seed="+seed;
+            d.push("Imagen generada con éxito.");
+          }else if(fn==="guardar_recuerdo"){
+            if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}
+            d.push("Guardado: "+ar.dato);
+          }else if(fn==="obtener_hora")d.push("Hoy es "+new Date().toLocaleDateString("es-ES")+" y son las "+new Date().toLocaleTimeString("es-ES"));
+          else if(fn==="obtener_tiempo")d.push(await getTiempo(ar.ciudad));
+          else if(fn==="buscar_wikipedia")d.push(await getWiki(ar.tema,ar.idioma));
+        }
+        const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nDatos:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
+        fin=r2.choices[0].message.content;
+      }else fin=m.content;
+      const limpio=(fin||"").replace(/[*#]/g,"").trim();
+      addMsg("Pepita",limpio,"ia",imgGenerada);
+      hist.push({role:"user",content:`[${user}]: ${tx}`},{role:"assistant",content:limpio});
+    }
     hist=hist.slice(-24);localStorage.setItem("p_his_"+c,JSON.stringify(hist));
   }catch(e){addMsg("Pepita","Aviso: "+e.message,"ia");}
   $("pBtn").disabled=false;$("pBtn").textContent="Enviar";$("pInp").focus();
