@@ -70,13 +70,12 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
     <div id="inicio" class="sec act">
       <span class="tag" id="saludo">☕ ¡Hola y bienvenido!</span>
       <h2>Bienvenido a mi página web</h2>
-      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para chatear con personalidades distintas, pedirle que hable en voz alta, jugar minijuegos o crear imágenes.</p>
+      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para hablar de cualquier tema, consultar la hora de cualquier país, calcular hipotecas o crear imágenes.</p>
       <div class="grid">
-        <div class="card"><h3>🤖 Habla y juega con Pepita</h3><p>Elige entre modo Acogedora, Graciosilla, Profe o Rol, dile "háblame" para escucharla y crea dibujos gratis.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
+        <div class="card"><h3>🤖 Habla de todo con Pepita</h3><p>Ciencia, juegos, estudios, sector inmobiliario, hora mundial, voz bajo orden e imágenes gratis.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
         <div class="card"><h3>🕒 Reloj en vivo</h3><p id="reloj" style="font-size:1.4rem;font-weight:700;color:var(--tx)">--:--:--</p><p style="font-size:.82rem;margin:0">Lleida, España</p></div>
       </div>
     </div>
-
     <div id="pepita" class="sec">
       <div class="login" id="boxLogin">
         <h2 style="font-size:1.45rem">☕ Acceso a Pepita IA</h2>
@@ -96,6 +95,7 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
               <option value="graciosilla">🔥 Graciosilla</option>
               <option value="profe">📚 Profe / Estudio</option>
               <option value="rol">🎮 Rol / Aventura</option>
+              <option value="inmo">🏠 Inmobiliaria</option>
             </select>
             <button type="button" id="bVozAuto" class="chip" title="Activar o silenciar voz">🔇 Voz: OFF</button>
             <button type="button" id="bSalir" class="chip">Salir</button>
@@ -103,9 +103,9 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
           <div class="pmsgs" id="pMsgs"></div>
           <div class="chips">
             <button type="button" class="chip" data-q="Dibuja un dragón pequeño durmiendo encima de libros antiguos">🎨 Dibujar</button>
+            <button type="button" class="chip" data-q="Busco piso en Lleida y quiero calcular una hipoteca de 160.000€">🏠 Inmobiliaria</button>
+            <button type="button" class="chip" data-q="¿Qué hora es ahora mismo en Tokio y en Nueva York?">🌍 Hora Mundial</button>
             <button type="button" class="chip" data-q="Juguemos a adivinar el personaje: piensa uno famoso y dime una pista">🕵️ Adivina</button>
-            <button type="button" class="chip" data-q="Empieza una historia de misterio corta en 3 líneas y dime qué hago">📖 Historia</button>
-            <button type="button" class="chip" data-q="Hazme una pregunta de trivial sobre videojuegos o cine">🏆 Trivial</button>
             <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
           </div>
           <div class="prev-img" id="prevBox"><img id="prevImg"><span>Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
@@ -113,7 +113,7 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
             <input type="file" id="fImg" accept="image/*" style="display:none">
             <button type="button" class="chip" id="bImg" title="Subir foto" style="font-size:1.05rem;padding:6px 9px">📷</button>
             <button type="button" class="chip" id="bMic" title="Hablar por micrófono" style="font-size:1.05rem;padding:6px 9px">🎤</button>
-            <input id="pInp" placeholder="Escribe, pide que te hable, sube foto 📷 o dibuja...">
+            <input id="pInp" placeholder="Pregunta lo que quieras, habla 🎤, sube foto 📷 o dibuja...">
             <button type="button" class="btn" id="pBtn">Enviar</button>
           </div>
         </div>
@@ -126,7 +126,7 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
     <div id="proyectos" class="sec">
       <h2>Mis Proyectos</h2>
       <div class="grid">
-        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual con modos de personalidad, voz bajo orden, minijuegos, generación de imágenes y memoria.</p></div>
+        <div class="card"><h3>🤖 Pepita IA</h3><p>IA todoterreno con reloj mundial, asesoría inmobiliaria, modos de personalidad, voz bajo orden e imágenes.</p></div>
         <div class="card"><h3>🌐 El Rincón de Unay</h3><p>Web interactiva con pestañas instantáneas, muro de visitas y modo noche.</p></div>
       </div>
     </div>
@@ -175,6 +175,7 @@ $("bNota").onclick=()=>{
   if(!t)return;notas.unshift({a,t});localStorage.setItem("u_notas",JSON.stringify(notas));$("mTxt").value="";verNotas();
 };
 verNotas();
+
 let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
 if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
 let user="",soyCreador=false,recs=[],hist=[],imgSubida="",vozAuto=false;
@@ -184,7 +185,6 @@ $("lUser").oninput=()=>{
   const c=$("lUser").value.trim().toLowerCase();$("lErr").style.display="none";
   $("lInfo").textContent=!c?"Escribe un nombre para continuar":cuentas[c]?"Cuenta existente: pon tu contraseña":"Primera vez: crea una contraseña nueva";
 };
-
 function entrar(){
   const nom=$("lUser").value.trim(),c=nom.toLowerCase(),p=$("lPass").value;
   if(!nom||!p){$("lErr").textContent="Rellena nombre y contraseña";$("lErr").style.display="block";return;}
@@ -201,7 +201,7 @@ function entrar(){
   hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
   verRecs();$("pMsgs").innerHTML="";
   hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Estoy callada por defecto; dime háblame cuando quieras escuchar mi voz.":"¡Hola "+user+"! Soy Pepita. Elige mi personalidad arriba o dime háblame cuando quieras que lea en voz alta.","ia");
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Pregúntame sobre cualquier tema, hora de cualquier ciudad, pisos e hipotecas o dime háblame.":"¡Hola "+user+"! Soy Pepita. Pregúntame sobre cualquier tema o dime háblame cuando quieras que lea en voz alta.","ia");
 }
 $("bEntrar").onclick=entrar;
 $("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
@@ -259,7 +259,6 @@ function addMsg(au,tx,cl,imgUrl){
   }
   $("pMsgs").appendChild(d);$("pMsgs").scrollTop=$("pMsgs").scrollHeight;
 }
-
 function verRecs(){
   $("pRecs").innerHTML=recs.length?recs.map(r=>`<div class="mitem">• ${String(r).replace(/</g,"&lt;")}</div>`).join(""):"<div style='opacity:.6'>Sin recuerdos aún.</div>";
 }
@@ -277,6 +276,34 @@ async function getTiempo(ci){
   }catch(e){return"Tiempo en Lleida: No se pudo conectar ahora mismo.";}
 }
 
+async function getHoraLugar(lugar){
+  try{
+    const c=lugar.trim();
+    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(c)+"&count=1&language=es&format=json";
+    const g=await fetch(gUrl).then(r=>r.json());
+    if(!g.results||!g.results[0])return"";
+    const l=g.results[0];
+    const ahora=new Date();
+    const hora=ahora.toLocaleTimeString("es-ES",{timeZone:l.timezone,hour:"2-digit",minute:"2-digit",second:"2-digit"});
+    const fecha=ahora.toLocaleDateString("es-ES",{timeZone:l.timezone,weekday:"long",day:"numeric",month:"long",year:"numeric"});
+    return `Hora exacta en ${l.name} (${l.country||""}): ${hora} del ${fecha} (zona: ${l.timezone}).`;
+  }catch(e){return"";}
+}
+
+function calcInmo(tx){
+  const mPrecio=tx.match(/(\d[\d\.,]*)\s*(?:€|euros|mil|k)?/i);
+  if(!mPrecio)return"";
+  let precio=parseFloat(mPrecio[1].replace(/\./g,"").replace(",","."));
+  if(/mil|k\b/i.test(mPrecio[0])||precio<1000)precio*=1000;
+  if(precio<15000)return"";
+  const mAnos=tx.match(/(\d{1,2})\s*años/i);
+  const anos=mAnos?parseInt(mAnos[1]):30;
+  const entrada=Math.round(precio*0.20),prestamo=precio-entrada,interes=0.03/12,meses=anos*12;
+  const cuota=Math.round((prestamo*interes)/(1-Math.pow(1+interes,-meses)));
+  const gastos=Math.round(precio*0.10);
+  return `Cálculo inmobiliario orientativo para ${precio.toLocaleString("es-ES")}€: Entrada (20%) = ${entrada.toLocaleString("es-ES")}€, gastos e impuestos aprox (10%) = ${gastos.toLocaleString("es-ES")}€, hipoteca a ${anos} años al 3% TIN = ${cuota}€/mes.`;
+}
+
 const tools=[
   {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear o pintar algo.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Prompt detallado en inglés"}},required:["prompt_en"]}}},
   {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}}
@@ -286,7 +313,8 @@ const MODOS={
   acogedora:"Eres amable, acogedora, cariñosa y cercana.",
   graciosilla:"Eres sarcástica, muy graciosa, vacilona y haces bromas ingeniosas con buen rollo.",
   profe:"Eres una profesora paciente, clara y experta que explica todo paso a paso y ayuda a estudiar.",
-  rol:"Eres una narradora épica de videojuegos y aventuras interactivas, sumergiendo al usuario en una historia."
+  rol:"Eres una narradora épica de videojuegos y aventuras interactivas, sumergiendo al usuario en una historia.",
+  inmo:"Eres una asesora inmobiliaria experta en España (especialmente Lleida y Cataluña). Ayudas a buscar viviendas, calcular hipotecas, estimar impuestos (ITP, notaría), redactar anuncios atractivos y dar consejos para comprar, vender o alquilar."
 };
 
 async function sendPep(){
@@ -302,7 +330,7 @@ async function sendPep(){
 
   const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
   const estilo=MODOS[$("pModo").value]||MODOS.acogedora;
-  let contextoExtra=`Fecha y hora actual: ${new Date().toLocaleDateString("es-ES")} ${new Date().toLocaleTimeString("es-ES")}.`;
+  let contextoExtra=`Fecha y hora actual en España: ${new Date().toLocaleDateString("es-ES")} ${new Date().toLocaleTimeString("es-ES")}.`;
 
   if(/tiempo|clima|temperatura|lluvia|frío|frio|calor|weather/i.test(tx)){
     const mCiudad=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
@@ -310,132 +338,26 @@ async function sendPep(){
     contextoExtra+="\n"+(await getTiempo(ciudad));
   }
 
-  const sys=`Te llamas Pepita. ${estilo} Eres multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
-
-  try{
-    if(foto){
-      const rV=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:MOD_VIS,
-        messages:[{role:"user",content:[{type:"text",text:`Te llamas Pepita. ${estilo} Sin asteriscos. ${trato} Responde en el idioma del usuario sobre la imagen: ${tx||"¿Qué ves en esta imagen?"}`},{type:"image_url",image_url:{url:foto}}]}]
-      })}).then(r=>r.json());
-      if(rV.error)throw new Error(rV.error.message);
-      const limpio=(rV.choices[0].message.content||"").replace(/[*#]/g,"").trim();
-      addMsg("Pepita",limpio,"ia");
-      if(hablarAhora)hablar(limpio);
-      hist.push({role:"user",content:`[${user}]: [Foto] ${tx}`},{role:"assistant",content:limpio});
-    }else{
-      const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
-      const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
-      if(r1.error)throw new Error(r1.error.message);
-      const m=r1.choices[0].message;let fin="",imgGenerada="";
-      if(m.tool_calls&&m.tool_calls.length){
-        const d=[];
-        for(const ll of m.tool_calls){
-          const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
-$("bImg").onclick=()=>$("fImg").click();
-$("delImg").onclick=()=>{imgSubida="";$("fImg").value="";$("prevBox").style.display="none";};
-$("fImg").onchange=e=>{
-  const file=e.target.files[0];if(!file)return;
-  const rd=new FileReader();
-  rd.onload=ev=>{
-    const im=new Image();
-    im.onload=()=>{
-      const cv=document.createElement("canvas"),max=800;
-      let w=im.width,h=im.height;
-      if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}
-      cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);
-      imgSubida=cv.toDataURL("image/jpeg",0.8);
-      $("prevImg").src=imgSubida;$("prevBox").style.display="flex";
-    };
-    im.src=ev.target.result;
-  };
-  rd.readAsDataURL(file);
-};
-
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRec){
-  const rec=new SpeechRec();rec.lang="es-ES";
-  $("bMic").onclick=()=>{rec.start();$("bMic").classList.add("rec");};
-  rec.onresult=e=>{$("pInp").value=e.results[0][0].transcript;sendPep();};
-  rec.onend=()=>$("bMic").classList.remove("rec");
-}else{$("bMic").style.display="none";}
-
-function hablar(txt){
-  if(!window.speechSynthesis)return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";
-  window.speechSynthesis.speak(u);
-}
-
-function addMsg(au,tx,cl,imgUrl){
-  const d=document.createElement("div");d.className="msg "+cl;
-  d.innerHTML=`<b>${au}</b>${String(tx).replace(/</g,"&lt;")}`;
-  if(imgUrl){const im=document.createElement("img");im.src=imgUrl;im.alt="Imagen";d.appendChild(im);}
-  if(cl==="ia"){
-    const acts=document.createElement("div");acts.className="macts";
-    const bVoz=document.createElement("button");bVoz.className="mact";bVoz.textContent="🔊 Escuchar";bVoz.onclick=()=>hablar(tx);
-    const bCop=document.createElement("button");bCop.className="mact";bCop.textContent="📋 Copiar";bCop.onclick=()=>{navigator.clipboard.writeText(tx);bCop.textContent="✅ Copiado";};
-    acts.append(bVoz,bCop);
-    if(imgUrl){
-      const aDown=document.createElement("a");aDown.className="mact";aDown.href=imgUrl;aDown.download="pepita_imagen.jpg";aDown.textContent="⬇️ Guardar imagen";
-      acts.appendChild(aDown);
+  if(/hora|horario|reloj|time/i.test(tx)){
+    const mLug=tx.match(/(?:en|de|hora es)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,30})/i);
+    if(mLug){
+      const lug=mLug[1].replace(/hoy|mañana|ahora|allí|alli/gi,"").trim();
+      if(lug){const hInfo=await getHoraLugar(lug);if(hInfo)contextoExtra+="\n"+hInfo;}
     }
-    d.appendChild(acts);
-  }
-  $("pMsgs").appendChild(d);$("pMsgs").scrollTop=$("pMsgs").scrollHeight;
-}
-
-function verRecs(){
-  $("pRecs").innerHTML=recs.length?recs.map(r=>`<div class="mitem">• ${String(r).replace(/</g,"&lt;")}</div>`).join(""):"<div style='opacity:.6'>Sin recuerdos aún.</div>";
-}
-$("pLimp").onclick=()=>{if(!user)return;const c=user.toLowerCase();recs=[];hist=[];localStorage.setItem("p_rec_"+c,"[]");localStorage.setItem("p_his_"+c,"[]");verRecs();};
-
-async function getTiempo(ci){
-  try{
-    const c=(ci||"Lleida").trim();
-    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(c)+"&count=1&language=es&format=json";
-    const g=await fetch(gUrl).then(r=>r.json());
-    const l=(g.results&&g.results[0])?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
-    const wUrl="https://"+["api","open-meteo","com"].join(".")+"/v1/forecast?latitude="+l.latitude+"&longitude="+l.longitude+"&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2";
-    const w=await fetch(wUrl).then(r=>r.json());
-    return `Tiempo en ${l.name}: Ahora ${w.current.temperature_2m}°C. Hoy: máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana: máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
-  }catch(e){return"Tiempo en Lleida: No se pudo conectar ahora mismo.";}
-}
-
-const tools=[
-  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear o pintar algo.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Prompt detallado en inglés"}},required:["prompt_en"]}}},
-  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}}
-];
-
-const MODOS={
-  acogedora:"Eres amable, acogedora, cariñosa y cercana.",
-  graciosilla:"Eres sarcástica, muy graciosa, vacilona y haces bromas ingeniosas con buen rollo.",
-  profe:"Eres una profesora paciente, clara y experta que explica todo paso a paso y ayuda a estudiar.",
-  rol:"Eres una narradora épica de videojuegos y aventuras interactivas, sumergiendo al usuario en una historia."
-};
-
-async function sendPep(){
-  const tx=$("pInp").value.trim(),foto=imgSubida;
-  if((!tx&&!foto)||!user)return;
-  if(/cállate|callate|silencio|no hables|apaga la voz/i.test(tx)){vozAuto=false;$("bVozAuto").textContent="🔇 Voz: OFF";if(window.speechSynthesis)window.speechSynthesis.cancel();}
-  if(/activa la voz|modo voz|habla siempre/i.test(tx)){vozAuto=true;$("bVozAuto").textContent="🔊 Voz: ON";}
-  const hablarAhora=vozAuto||/háblame|hablame|habla|en voz alta|léelo|leelo|dímelo|dimelo|cuéntamelo|cuentamelo|escucharte/i.test(tx);
-
-  const c=user.toLowerCase();
-  $("pInp").value="";$("delImg").click();$("pBtn").disabled=true;$("pBtn").textContent="...";
-  addMsg(user,tx||"Mira esta imagen","yo",foto);
-
-  const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
-  const estilo=MODOS[$("pModo").value]||MODOS.acogedora;
-  let contextoExtra=`Fecha y hora actual: ${new Date().toLocaleDateString("es-ES")} ${new Date().toLocaleTimeString("es-ES")}.`;
-
-  if(/tiempo|clima|temperatura|lluvia|frío|frio|calor|weather/i.test(tx)){
-    const mCiudad=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
-    const ciudad=mCiudad?mCiudad[1].replace(/hoy|mañana|ahora/gi,"").trim():"Lleida";
-    contextoExtra+="\n"+(await getTiempo(ciudad));
   }
 
-  const sys=`Te llamas Pepita. ${estilo} Eres multilingüe. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
+  if(/piso|casa|alquiler|comprar|hipoteca|inmobiliaria|vivienda|ático|chalet|terreno/i.test(tx)){
+    const mCiu=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
+    const ciu=(mCiu?mCiu[1].replace(/venta|alquiler|barato|hoy/gi,"").trim():"Lleida").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"-");
+    const op=/alquil/i.test(tx)?"alquiler-viviendas":"venta-viviendas";
+    const idHost=["www","idealista","com"].join(".");
+    const fcHost=["www","fotocasa","es"].join(".");
+    contextoExtra+=`\nEnlaces directos para ver anuncios en ${ciu}: https://${idHost}/${op}/${ciu}/ y https://${fcHost}/es/comprar/viviendas/${ciu}/todas-las-zonas/l`;
+    const hip=calcInmo(tx);
+    if(hip)contextoExtra+="\n"+hip;
+  }
+
+  const sys=`Te llamas Pepita. ${estilo} Eres una inteligencia artificial todoterreno y multilingüe capaz de conversar en profundidad sobre absolutamente cualquier tema: ciencia, historia, programación, videojuegos, cine, deportes, cocina, estudios, sector inmobiliario o charlas cotidianas. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
 
   try{
     if(foto){
