@@ -66,7 +66,7 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
     <div id="inicio" class="sec act">
       <span class="tag" id="saludo">☕ ¡Hola y bienvenido!</span>
       <h2>Bienvenido a mi página web</h2>
-      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para chatear, pedirle que dibuje imágenes o subir tus propias fotos.</p>
+      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para chatear, pedirle que dibuje imágenes sin marca de agua o subir tus propias fotos.</p>
       <div class="grid">
         <div class="card"><h3>🤖 Habla y crea con Pepita</h3><p>Pídele que cree imágenes ("dibuja un gato astronauta") o sube una foto con 📷 para que la analice.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
         <div class="card"><h3>🕒 Reloj en vivo</h3><p id="reloj" style="font-size:1.4rem;font-weight:700;color:var(--tx)">--:--:--</p><p style="font-size:.82rem;margin:0">Lleida, España</p></div>
@@ -108,7 +108,7 @@ input,textarea{width:100%;padding:10px 14px;border-radius:14px;border:1px solid 
     <div id="proyectos" class="sec">
       <h2>Mis Proyectos</h2>
       <div class="grid">
-        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual con generación de imágenes, visión por foto, memoria automática y clima.</p></div>
+        <div class="card"><h3>🤖 Pepita IA</h3><p>Asistente virtual con generación de imágenes limpia, visión por foto, memoria automática y clima.</p></div>
         <div class="card"><h3>🌐 El Rincón de Unay</h3><p>Web interactiva con pestañas instantáneas, muro de visitas y modo noche.</p></div>
       </div>
     </div>
@@ -182,7 +182,7 @@ function entrar(){
   hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
   verRecs();$("pMsgs").innerHTML="";
   hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Ya puedes pedirme que dibuje imágenes, preguntarme el tiempo o enviarme fotos con 📷.":"¡Hola "+user+"! Soy Pepita. Pídeme que dibuje lo que quieras o envíame una foto con 📷.","ia");
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Ya puedes pedirme que dibuje imágenes sin marca de agua, preguntarme el tiempo o enviarme fotos con 📷.":"¡Hola "+user+"! Soy Pepita. Pídeme que dibuje lo que quieras o envíame una foto con 📷.","ia");
 }
 $("bEntrar").onclick=entrar;
 $("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
@@ -277,7 +277,7 @@ async function sendPep(){
             const rImg=await fetch("/api/imagen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:ar.prompt_en})}).then(r=>r.json());
             if(rImg.image){imgGenerada=rImg.image;d.push("Imagen generada con éxito sin marca de agua.");}
             else{d.push("Aviso al generar imagen: "+(rImg.error||"Inténtalo de nuevo"));}
-          }
+          }else if(fn==="guardar_recuerdo"){
             if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}
             d.push("Guardado: "+ar.dato);
           }
