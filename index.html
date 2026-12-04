@@ -50,6 +50,13 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
 .mlist{flex:1;overflow-y:auto;font-size:.8rem;display:flex;flex-direction:column;gap:5px;margin-top:7px}
 .mitem{background:var(--card);border:1px solid var(--bd);padding:7px 9px;border-radius:9px}
 .nota{background:var(--side);border:1px solid var(--bd);padding:10px 14px;border-radius:13px;margin-bottom:7px;display:flex;justify-content:space-between;align-items:center}
+.ttt{display:grid;grid-template-columns:repeat(3,82px);gap:8px;margin:14px auto}
+.cel{width:82px;height:82px;background:var(--card);border:2px solid var(--bd);border-radius:16px;font-size:2rem;font-weight:700;color:var(--ac);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.tbl-wrap{overflow-x:auto;margin-top:16px;background:var(--side);border:1px solid var(--bd);border-radius:18px;padding:14px}
+table{width:100%;border-collapse:collapse;font-size:.85rem;text-align:left}
+th,td{padding:8px 10px;border-bottom:1px solid var(--bd)}
+th{color:var(--ac);font-family:'Fraunces',serif;font-size:.95rem}
+tr:last-child td{border-bottom:none}
 @media(max-width:720px){.play{flex-direction:column}.pmem{max-width:none;max-height:100px}}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -61,8 +68,10 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
     <div class="nav">
       <button type="button" class="bt act" data-t="inicio">Inicio</button>
       <button type="button" class="bt" data-t="pepita">💬 Pepita IA</button>
+      <button type="button" class="bt" data-t="juegos">🎮 Juegos</button>
       <button type="button" class="bt" data-t="proyectos">Proyectos</button>
       <button type="button" class="bt" data-t="muro">Muro</button>
+      <button type="button" class="bt" data-t="reportar">🐞 Reportar</button>
       <button type="button" class="bt" id="bTema">🕯️ Noche</button>
     </div>
   </div>
@@ -70,10 +79,36 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
     <div id="inicio" class="sec act">
       <span class="tag" id="saludo">☕ ¡Hola y bienvenido!</span>
       <h2>Bienvenido a mi página web</h2>
-      <p>Explora mis proyectos, deja un mensaje en el muro o entra en <strong>Pepita IA</strong> para hablar de cualquier tema, consultar la hora de cualquier país, calcular hipotecas o crear imágenes.</p>
+      <p>Explora mis proyectos, juega al Tres en Raya contra Pepita o entra en <strong>Pepita IA</strong> para hablar de cualquier tema, consultar Wikipedia, cambiar monedas, calcular hipotecas o crear imágenes.</p>
       <div class="grid">
-        <div class="card"><h3>🤖 Habla de todo con Pepita</h3><p>Ciencia, juegos, estudios, sector inmobiliario, hora mundial, voz bajo orden e imágenes gratis.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
+        <div class="card"><h3>🤖 Habla de todo con Pepita</h3><p>Wikipedia en vivo, divisas, hora mundial, sector inmobiliario, documentos .txt y voz bajo orden.</p><button type="button" class="btn" id="irPep">Abrir Pepita IA</button></div>
         <div class="card"><h3>🕒 Reloj en vivo</h3><p id="reloj" style="font-size:1.4rem;font-weight:700;color:var(--tx)">--:--:--</p><p style="font-size:.82rem;margin:0">Lleida, España</p></div>
+      </div>
+      <div class="tbl-wrap">
+        <h3 style="font-family:'Fraunces',serif;margin-bottom:8px;color:var(--ac)">✨ Todo lo que puede hacer Pepita IA</h3>
+        <table>
+          <thead><tr><th>Novedad</th><th>Cómo usarla</th><th>Qué hace</th></tr></thead>
+          <tbody>
+            <tr><td><strong>🎮 Juegos</strong></td><td>Pestaña <b>🎮 Juegos</b> arriba</td><td>Tres en Raya visual con botones contra Pepita.</td></tr>
+            <tr><td><strong>🎭 5 Modos</strong></td><td>Selector arriba del chat</td><td>Cambia entre Acogedora, Graciosilla, Profe, Rol e Inmobiliaria.</td></tr>
+            <tr><td><strong>🔇 Voz bajo orden</strong></td><td>Di <i>"háblame"</i> o botón <b>🔇 Voz</b></td><td>Está callada por defecto y lee en alto solo cuando se lo pides.</td></tr>
+            <tr><td><strong>🎤 Voz y 📷 Fotos</strong></td><td>Botones <b>🎤</b> y <b>📷</b> en el chat</td><td>Dicta mensajes por micrófono o sube fotos para que las analice.</td></tr>
+            <tr><td><strong>🎨 Imágenes limpias</strong></td><td>Pide <i>"Dibuja..."</i> + <b>⬇️ Imagen</b></td><td>Crea dibujos sin marca de agua listos para descargar.</td></tr>
+            <tr><td><strong>🏠 Inmobiliaria</strong></td><td>Pregunta por pisos o hipotecas</td><td>Calcula cuotas, gastos y da enlaces a Idealista y Fotocasa.</td></tr>
+            <tr><td><strong>🌍 Clima y Hora</strong></td><td><i>"¿Hora o tiempo en [ciudad]?"</i></td><td>Consulta temperatura, lluvia y reloj exacto de todo el mundo.</td></tr>
+            <tr><td><strong>💱 Divisas y 📚 Wiki</strong></td><td><i>"100€ en dólares"</i> / <i>"¿Qué es...?"</i></td><td>Convierte monedas al cambio del día y busca en Wikipedia.</td></tr>
+            <tr><td><strong>📄 Exportar notas</strong></td><td>Botones <b>📄 .txt</b> y <b>📋 Copiar</b></td><td>Descarga resúmenes o historias en un archivo de texto.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+    <div id="juegos" class="sec">
+      <h2>🎮 Tres en Raya vs Pepita</h2>
+      <p>Tú juegas con <strong>X</strong> y Pepita responde con <strong>O</strong>.</p>
+      <div class="card" style="max-width:340px;margin:0 auto;text-align:center">
+        <div id="tttEst" style="font-weight:700;color:var(--gr)">¡Tu turno! Pulsa una casilla</div>
+        <div class="ttt" id="tttGrid"></div>
+        <button type="button" class="btn" id="tttReset">Nueva partida</button>
       </div>
     </div>
     <div id="pepita" class="sec">
@@ -97,22 +132,22 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
               <option value="rol">🎮 Rol / Aventura</option>
               <option value="inmo">🏠 Inmobiliaria</option>
             </select>
-            <button type="button" id="bVozAuto" class="chip" title="Activar o silenciar voz">🔇 Voz: OFF</button>
+            <button type="button" id="bVozAuto" class="chip">🔇 Voz: OFF</button>
             <button type="button" id="bSalir" class="chip">Salir</button>
           </div>
           <div class="pmsgs" id="pMsgs"></div>
           <div class="chips">
             <button type="button" class="chip" data-q="Dibuja un dragón pequeño durmiendo encima de libros antiguos">🎨 Dibujar</button>
             <button type="button" class="chip" data-q="Busco piso en Lleida y quiero calcular una hipoteca de 160.000€">🏠 Inmobiliaria</button>
+            <button type="button" class="chip" data-q="¿Cuánto son 100 euros en dólares y en yenes hoy?">💱 Divisas</button>
             <button type="button" class="chip" data-q="¿Qué hora es ahora mismo en Tokio y en Nueva York?">🌍 Hora Mundial</button>
-            <button type="button" class="chip" data-q="Juguemos a adivinar el personaje: piensa uno famoso y dime una pista">🕵️ Adivina</button>
             <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
           </div>
           <div class="prev-img" id="prevBox"><img id="prevImg"><span>Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
           <div class="pbar">
             <input type="file" id="fImg" accept="image/*" style="display:none">
-            <button type="button" class="chip" id="bImg" title="Subir foto" style="font-size:1.05rem;padding:6px 9px">📷</button>
-            <button type="button" class="chip" id="bMic" title="Hablar por micrófono" style="font-size:1.05rem;padding:6px 9px">🎤</button>
+            <button type="button" class="chip" id="bImg" style="font-size:1.05rem;padding:6px 9px">📷</button>
+            <button type="button" class="chip" id="bMic" style="font-size:1.05rem;padding:6px 9px">🎤</button>
             <input id="pInp" placeholder="Pregunta lo que quieras, habla 🎤, sube foto 📷 o dibuja...">
             <button type="button" class="btn" id="pBtn">Enviar</button>
           </div>
@@ -126,8 +161,8 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
     <div id="proyectos" class="sec">
       <h2>Mis Proyectos</h2>
       <div class="grid">
-        <div class="card"><h3>🤖 Pepita IA</h3><p>IA todoterreno con reloj mundial, asesoría inmobiliaria, modos de personalidad, voz bajo orden e imágenes.</p></div>
-        <div class="card"><h3>🌐 El Rincón de Unay</h3><p>Web interactiva con pestañas instantáneas, muro de visitas y modo noche.</p></div>
+        <div class="card"><h3>🤖 Pepita IA</h3><p>IA todoterreno con Wikipedia, divisas, reloj mundial, asesoría inmobiliaria, voz e imágenes.</p></div>
+        <div class="card"><h3>🎮 Juegos y Web</h3><p>Tres en Raya interactivo, muro de visitas y modo noche.</p></div>
       </div>
     </div>
     <div id="muro" class="sec">
@@ -136,10 +171,20 @@ input,textarea,select{width:100%;padding:10px 14px;border-radius:14px;border:1px
       <button type="button" class="btn" id="bNota">Publicar</button>
       <div id="mList" style="margin-top:14px"></div>
     </div>
+    <div id="reportar" class="sec">
+      <h2>🐞 Reportar un error o sugerencia</h2>
+      <p>Si algo falla en Pepita IA o tienes una idea nueva, escríbelo aquí y me llegará directo a mi correo.</p>
+      <div class="card" style="max-width:460px">
+        <input id="rNom" placeholder="Tu nombre (opcional)...">
+        <textarea id="rTxt" rows="4" placeholder="Explica qué ha pasado o qué idea tienes..."></textarea>
+        <button type="button" class="btn" id="bRep">Enviar aviso a Unay</button>
+        <div id="rEst" class="info" style="display:none;margin-top:10px"></div>
+      </div>
+    </div>
   </div>
 </div>
 <script>
-const CREADOR="Unay",PASS_UNAY="unay1234";
+const CREADOR="Unay",PASS_UNAY="unay1234",CORREO_UNAY="unaysgq@gmail.com";
 const MOD_TXT="openai/gpt-oss-120b",MOD_VIS="meta-llama/llama-4-scout-17b-16e-instruct";
 const $=id=>document.getElementById(id);
 
@@ -176,6 +221,43 @@ $("bNota").onclick=()=>{
 };
 verNotas();
 
+$("bRep").onclick=async()=>{
+  const nom=$("rNom").value.trim()||"Anónimo",msg=$("rTxt").value.trim();
+  if(!msg)return;
+  $("bRep").disabled=true;$("bRep").textContent="Enviando...";
+  try{
+    const fHost=["formsubmit","co"].join(".");
+    const r=await fetch(`https://${fHost}/ajax/${encodeURIComponent(CORREO_UNAY)}`,{
+      method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify({Nombre:nom,Mensaje:msg,_subject:"Reporte desde El Rincón de Unay"})
+    });
+    $("rEst").style.display="block";
+    if(r.ok){$("rEst").textContent="✅ ¡Enviado! Unay lo recibirá en su correo.";$("rTxt").value="";}
+    else{$("rEst").textContent="⚠️ No se pudo enviar ahora mismo.";}
+  }catch(e){$("rEst").style.display="block";$("rEst").textContent="⚠️ Error de conexión.";}
+  $("bRep").disabled=false;$("bRep").textContent="Enviar aviso a Unay";
+};
+
+let tab=["","","","","","","","",""],finJ=false;
+const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function gana(j){return wins.some(w=>w.every(i=>tab[i]===j));}
+function pintarTTT(){
+  $("tttGrid").innerHTML=tab.map((v,i)=>`<button type="button" class="cel" onclick="jugarTTT(${i})">${v}</button>`).join("");
+}
+window.jugarTTT=i=>{
+  if(finJ||tab[i])return;
+  tab[i]="X";pintarTTT();
+  if(gana("X")){$("tttEst").textContent="🎉 ¡Ganaste a Pepita!";finJ=true;return;}
+  if(!tab.includes("")){$("tttEst").textContent="🤝 ¡Empate!";finJ=true;return;}
+  const libres=tab.map((v,idx)=>v===""?idx:-1).filter(idx=>idx!==-1);
+  const ia=libres[Math.floor(Math.random()*libres.length)];
+  tab[ia]="O";pintarTTT();
+  if(gana("O")){$("tttEst").textContent="🤖 ¡Pepita gana esta ronda!";finJ=true;}
+  else if(!tab.includes("")){$("tttEst").textContent="🤝 ¡Empate!";finJ=true;}
+  else{$("tttEst").textContent="Tu turno (X)";}
+};
+$("tttReset").onclick=()=>{tab=["","","","","","","","",""];finJ=false;$("tttEst").textContent="¡Tu turno! Pulsa una casilla";pintarTTT();};
+pintarTTT();
 let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
 if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
 let user="",soyCreador=false,recs=[],hist=[],imgSubida="",vozAuto=false;
@@ -185,6 +267,7 @@ $("lUser").oninput=()=>{
   const c=$("lUser").value.trim().toLowerCase();$("lErr").style.display="none";
   $("lInfo").textContent=!c?"Escribe un nombre para continuar":cuentas[c]?"Cuenta existente: pon tu contraseña":"Primera vez: crea una contraseña nueva";
 };
+
 function entrar(){
   const nom=$("lUser").value.trim(),c=nom.toLowerCase(),p=$("lPass").value;
   if(!nom||!p){$("lErr").textContent="Rellena nombre y contraseña";$("lErr").style.display="block";return;}
@@ -201,7 +284,7 @@ function entrar(){
   hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
   verRecs();$("pMsgs").innerHTML="";
   hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Pregúntame sobre cualquier tema, hora de cualquier ciudad, pisos e hipotecas o dime háblame.":"¡Hola "+user+"! Soy Pepita. Pregúntame sobre cualquier tema o dime háblame cuando quieras que lea en voz alta.","ia");
+  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Pregúntame sobre cualquier tema, Wikipedia, divisas, pisos o dime háblame.":"¡Hola "+user+"! Soy Pepita. Pregúntame lo que quieras o dime háblame para escuchar mi voz.","ia");
 }
 $("bEntrar").onclick=entrar;
 $("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
@@ -250,9 +333,12 @@ function addMsg(au,tx,cl,imgUrl){
     const acts=document.createElement("div");acts.className="macts";
     const bVoz=document.createElement("button");bVoz.className="mact";bVoz.textContent="🔊 Escuchar";bVoz.onclick=()=>hablar(tx);
     const bCop=document.createElement("button");bCop.className="mact";bCop.textContent="📋 Copiar";bCop.onclick=()=>{navigator.clipboard.writeText(tx);bCop.textContent="✅ Copiado";};
-    acts.append(bVoz,bCop);
+    const bTxt=document.createElement("button");bTxt.className="mact";bTxt.textContent="📄 .txt";bTxt.onclick=()=>{
+      const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(tx);a.download="pepita_nota.txt";a.click();
+    };
+    acts.append(bVoz,bCop,bTxt);
     if(imgUrl){
-      const aDown=document.createElement("a");aDown.className="mact";aDown.href=imgUrl;aDown.download="pepita_imagen.jpg";aDown.textContent="⬇️ Guardar imagen";
+      const aDown=document.createElement("a");aDown.className="mact";aDown.href=imgUrl;aDown.download="pepita_imagen.jpg";aDown.textContent="⬇️ Imagen";
       acts.appendChild(aDown);
     }
     d.appendChild(acts);
@@ -278,15 +364,34 @@ async function getTiempo(ci){
 
 async function getHoraLugar(lugar){
   try{
-    const c=lugar.trim();
-    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(c)+"&count=1&language=es&format=json";
+    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(lugar.trim())+"&count=1&language=es&format=json";
     const g=await fetch(gUrl).then(r=>r.json());
     if(!g.results||!g.results[0])return"";
-    const l=g.results[0];
-    const ahora=new Date();
+    const l=g.results[0],ahora=new Date();
     const hora=ahora.toLocaleTimeString("es-ES",{timeZone:l.timezone,hour:"2-digit",minute:"2-digit",second:"2-digit"});
     const fecha=ahora.toLocaleDateString("es-ES",{timeZone:l.timezone,weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    return `Hora exacta en ${l.name} (${l.country||""}): ${hora} del ${fecha} (zona: ${l.timezone}).`;
+    return `Hora exacta en ${l.name} (${l.country||""}): ${hora} del ${fecha}.`;
+  }catch(e){return"";}
+}
+
+async function getWiki(tema){
+  try{
+    const wHost=["es","wikipedia","org"].join(".");
+    const r=await fetch(`https://${wHost}/api/rest_v1/page/summary/${encodeURIComponent(tema.trim())}`);
+    if(!r.ok)return"";
+    const d=await r.json();
+    return d.extract?`Wikipedia (${d.title}): ${d.extract}`:"";
+  }catch(e){return"";}
+}
+
+async function getCambio(tx){
+  try{
+    const m=tx.match(/(\d[\d\.,]*)/);
+    const cant=m?parseFloat(m[1].replace(/\./g,"").replace(",",".")):1;
+    const fHost=["api","frankfurter","app"].join(".");
+    const d=await fetch(`https://${fHost}/latest?amount=${cant}&from=EUR&to=USD,GBP,JPY,MXN,CHF`).then(r=>r.json());
+    if(!d.rates)return"";
+    return `Cambio oficial actual de ${cant} EUR: ${d.rates.USD} USD, ${d.rates.GBP} GBP, ${d.rates.JPY} JPY, ${d.rates.MXN} MXN, ${d.rates.CHF} CHF.`;
   }catch(e){return"";}
 }
 
@@ -301,9 +406,8 @@ function calcInmo(tx){
   const entrada=Math.round(precio*0.20),prestamo=precio-entrada,interes=0.03/12,meses=anos*12;
   const cuota=Math.round((prestamo*interes)/(1-Math.pow(1+interes,-meses)));
   const gastos=Math.round(precio*0.10);
-  return `Cálculo inmobiliario orientativo para ${precio.toLocaleString("es-ES")}€: Entrada (20%) = ${entrada.toLocaleString("es-ES")}€, gastos e impuestos aprox (10%) = ${gastos.toLocaleString("es-ES")}€, hipoteca a ${anos} años al 3% TIN = ${cuota}€/mes.`;
+  return `Cálculo inmobiliario para ${precio.toLocaleString("es-ES")}€: Entrada (20%) = ${entrada.toLocaleString("es-ES")}€, gastos aprox (10%) = ${gastos.toLocaleString("es-ES")}€, hipoteca a ${anos} años al 3% = ${cuota}€/mes.`;
 }
-
 const tools=[
   {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear o pintar algo.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Prompt detallado en inglés"}},required:["prompt_en"]}}},
   {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}}
@@ -314,7 +418,7 @@ const MODOS={
   graciosilla:"Eres sarcástica, muy graciosa, vacilona y haces bromas ingeniosas con buen rollo.",
   profe:"Eres una profesora paciente, clara y experta que explica todo paso a paso y ayuda a estudiar.",
   rol:"Eres una narradora épica de videojuegos y aventuras interactivas, sumergiendo al usuario en una historia.",
-  inmo:"Eres una asesora inmobiliaria experta en España (especialmente Lleida y Cataluña). Ayudas a buscar viviendas, calcular hipotecas, estimar impuestos (ITP, notaría), redactar anuncios atractivos y dar consejos para comprar, vender o alquilar."
+  inmo:"Eres una asesora inmobiliaria experta en España (especialmente Lleida y Cataluña). Ayudas a buscar viviendas, calcular hipotecas, impuestos y redactar anuncios."
 };
 
 async function sendPep(){
@@ -337,24 +441,23 @@ async function sendPep(){
     const ciudad=mCiudad?mCiudad[1].replace(/hoy|mañana|ahora/gi,"").trim():"Lleida";
     contextoExtra+="\n"+(await getTiempo(ciudad));
   }
-
   if(/hora|horario|reloj|time/i.test(tx)){
     const mLug=tx.match(/(?:en|de|hora es)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,30})/i);
-    if(mLug){
-      const lug=mLug[1].replace(/hoy|mañana|ahora|allí|alli/gi,"").trim();
-      if(lug){const hInfo=await getHoraLugar(lug);if(hInfo)contextoExtra+="\n"+hInfo;}
-    }
+    if(mLug){const lug=mLug[1].replace(/hoy|mañana|ahora|allí|alli/gi,"").trim();if(lug){const hInfo=await getHoraLugar(lug);if(hInfo)contextoExtra+="\n"+hInfo;}}
   }
-
+  if(/euro|dólar|dolar|libra|yen|peso|moneda|divisa|cambio/i.test(tx)){
+    const cInfo=await getCambio(tx);if(cInfo)contextoExtra+="\n"+cInfo;
+  }
+  if(/qué es|que es|quién es|quien es|quién fue|quien fue|wikipedia|historia de|significado de/i.test(tx)){
+    const tema=tx.replace(/¿|\?|qué es|que es|quién es|quien es|quién fue|quien fue|wikipedia|historia de|significado de|un |una |el |la /gi,"").trim();
+    if(tema.length>2){const wInfo=await getWiki(tema);if(wInfo)contextoExtra+="\n"+wInfo;}
+  }
   if(/piso|casa|alquiler|comprar|hipoteca|inmobiliaria|vivienda|ático|chalet|terreno/i.test(tx)){
     const mCiu=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
     const ciu=(mCiu?mCiu[1].replace(/venta|alquiler|barato|hoy/gi,"").trim():"Lleida").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"-");
     const op=/alquil/i.test(tx)?"alquiler-viviendas":"venta-viviendas";
-    const idHost=["www","idealista","com"].join(".");
-    const fcHost=["www","fotocasa","es"].join(".");
-    contextoExtra+=`\nEnlaces directos para ver anuncios en ${ciu}: https://${idHost}/${op}/${ciu}/ y https://${fcHost}/es/comprar/viviendas/${ciu}/todas-las-zonas/l`;
-    const hip=calcInmo(tx);
-    if(hip)contextoExtra+="\n"+hip;
+    contextoExtra+=`\nEnlaces directos para ver anuncios en ${ciu}: https://${["www","idealista","com"].join(".")}/${op}/${ciu}/ y https://${["www","fotocasa","es"].join(".")}/es/comprar/viviendas/${ciu}/todas-las-zonas/l`;
+    const hip=calcInmo(tx);if(hip)contextoExtra+="\n"+hip;
   }
 
   const sys=`Te llamas Pepita. ${estilo} Eres una inteligencia artificial todoterreno y multilingüe capaz de conversar en profundidad sobre absolutamente cualquier tema: ciencia, historia, programación, videojuegos, cine, deportes, cocina, estudios, sector inmobiliario o charlas cotidianas. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
