@@ -274,10 +274,10 @@ async function sendPep(){
         for(const ll of m.tool_calls){
           const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
           if(fn==="generar_imagen"){
-            const seed=Math.floor(Math.random()*99999);
-            imgGenerada="https://"+["image","pollinations","ai"].join(".")+"/prompt/"+encodeURIComponent(ar.prompt_en)+"?width=768&height=768&nologo=true&seed="+seed;
-            d.push("Imagen generada con éxito.");
-          }else if(fn==="guardar_recuerdo"){
+            const rImg=await fetch("/api/imagen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:ar.prompt_en})}).then(r=>r.json());
+            if(rImg.image){imgGenerada=rImg.image;d.push("Imagen generada con éxito sin marca de agua.");}
+            else{d.push("Aviso al generar imagen: "+(rImg.error||"Inténtalo de nuevo"));}
+          }
             if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}
             d.push("Guardado: "+ar.dato);
           }
