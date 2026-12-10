@@ -17,7 +17,7 @@ chat = cliente.chat.completions.create(
 )
 print(chat.choices[0].message.content)
 
-PUERTO_PEPITA = 8770
+PUERTO_PEPITA = 8780
 
 cliente = Groq(api_key=API_KEY_GROQ.strip())
 CARPETA_BASE = os.path.expanduser("~")
