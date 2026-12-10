@@ -9,10 +9,14 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 import requests
 from groq import Groq
 
-# 1. PEGA AQUI TU CLAVE DE GROQ (empieza por gsk_...)
-API_KEY_GROQ = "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"
-NOMBRE_CREADOR = "Unay"
-MODELO_IA = "openai/gpt-oss-120b"
+cliente = Groq(api_key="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")
+
+chat = cliente.chat.completions.create(
+    messages=[{"role": "user", "content": "Hola"}],
+    model="llama-3.3-70b-versatile",
+)
+print(chat.choices[0].message.content)
+
 PUERTO_PEPITA = 8770
 
 cliente = Groq(api_key=API_KEY_GROQ.strip())
