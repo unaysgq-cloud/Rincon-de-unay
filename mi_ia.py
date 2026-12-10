@@ -10,7 +10,7 @@ import requests
 from groq import Groq
 
 # 1. PEGA AQUI TU CLAVE DE GROQ (empieza por gsk_...)
-API_KEY_GROQ = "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"
+API_KEY_GROQ = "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"
 NOMBRE_CREADOR = "Unay"
 MODELO_IA = "openai/gpt-oss-120b"
 PUERTO_PEPITA = 8770
