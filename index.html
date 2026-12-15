@@ -260,26 +260,31 @@ document.getElementById('btnLimpiarMem').onclick = () => {
   document.getElementById('mlist').innerHTML = '';
 };
 
+function limpiarTexto(t) {
+  return t.replace(/\*+/g, '').replace(/#+\s?/g, '').trim();
+}
+
 function addMsg(quien, texto) {
+  const textoLimpio = quien === 'ia' ? limpiarTexto(texto) : texto;
   const d = document.createElement('div');
   d.className = 'msg ' + quien;
   const b = document.createElement('b');
   b.textContent = quien === 'yo' ? user : 'Pepita';
   const s = document.createElement('span');
-  s.textContent = texto;
+  s.textContent = textoLimpio;
   d.append(b, s);
   if (quien === 'ia') {
     const acts = document.createElement('div');
     acts.className = 'macts';
     const bv = document.createElement('button');
     bv.className = 'mact'; bv.textContent = '🔊 Escuchar';
-    bv.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texto); u.lang = 'es-ES'; speechSynthesis.speak(u); };
+    bv.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(textoLimpio); u.lang = 'es-ES'; speechSynthesis.speak(u); };
     const bc = document.createElement('button');
     bc.className = 'mact'; bc.textContent = '📋 Copiar';
-    bc.onclick = () => navigator.clipboard.writeText(texto);
+    bc.onclick = () => navigator.clipboard.writeText(textoLimpio);
     const bt = document.createElement('button');
     bt.className = 'mact'; bt.textContent = '📄 .txt';
-    bt.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto])); a.download = 'pepita.txt'; a.click(); };
+    bt.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([textoLimpio])); a.download = 'pepita.txt'; a.click(); };
     acts.append(bv, bc, bt);
     d.appendChild(acts);
     if (vozOn) bv.click();
@@ -301,18 +306,26 @@ async function enviar() {
   m.className = 'mitem'; m.textContent = txt.slice(0, 40);
   document.getElementById('mlist').prepend(m);
 
+  const reglasSistema = [
+    'Eres Pepita IA creada por Unay. Modo: ' + modo + '.',
+    'Responde siempre en español de forma breve, directa y natural (máximo 2 o 3 frases cortas).',
+    'NO uses asteriscos (**), almohadillas (#), ni formato Markdown.',
+    'NO repitas ni parafrasees la pregunta del usuario al empezar; ve directo al grano.'
+  ].join(' ');
+
   try {
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY.trim(), 'Content-Type': 'application/json' },
       body: JSON.stringify({
         model: 'openai/gpt-oss-120b',
-        messages: [{ role: 'system', content: 'Eres Pepita IA creada por Unay. Modo: ' + modo + '. Responde en español.' }, ...historial.slice(-10)]
+        max_tokens: 220,
+        messages: [{ role: 'system', content: reglasSistema }, ...historial.slice(-8)]
       })
     });
     const data = await res.json();
     if (!res.ok) throw new Error(data.error?.message || 'Invalid API Key');
-    const resp = data.choices[0].message.content;
+    const resp = limpiarTexto(data.choices[0].message.content);
     historial.push({ role: 'assistant', content: resp });
     addMsg('ia', resp);
   } catch (e) {
@@ -323,12 +336,61 @@ async function enviar() {
 document.getElementById('btnEnviar').onclick = enviar;
 document.getElementById('inMsg').onkeydown = e => { if (e.key === 'Enter') enviar(); };
 
+// --- TRES EN RAYA IMBATIBLE (MINIMAX) ---
 let ttt = Array(9).fill(''), activo = true;
 const win = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function checkWin() {
-  for (const [a,b,c] of win) if (ttt[a] && ttt[a]===ttt[b] && ttt[a]===ttt[c]) return ttt[a];
-  return ttt.includes('') ? null : 'E';
+
+function checkWin(b = ttt) {
+  for (const [a,c,d] of win) if (b[a] && b[a]===b[c] && b[a]===b[d]) return b[a];
+  return b.includes('') ? null : 'E';
 }
+
+function minimax(board, depth, isMax) {
+  const res = checkWin(board);
+  if (res === 'O') return 10 - depth;
+  if (res === 'X') return depth - 10;
+  if (res === 'E') return 0;
+
+  if (isMax) {
+    let best = -Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === '') {
+        board[i] = 'O';
+        best = Math.max(best, minimax(board, depth + 1, false));
+        board[i] = '';
+      }
+    }
+    return best;
+  } else {
+    let best = Infinity;
+    for (let i = 0; i < 9; i++) {
+      if (board[i] === '') {
+        board[i] = 'X';
+        best = Math.min(best, minimax(board, depth + 1, true));
+        board[i] = '';
+      }
+    }
+    return best;
+  }
+}
+
+function mejorJugadaPepita() {
+  let mejorVal = -Infinity;
+  let jugada = -1;
+  for (let i = 0; i < 9; i++) {
+    if (ttt[i] === '') {
+      ttt[i] = 'O';
+      const val = minimax(ttt, 0, false);
+      ttt[i] = '';
+      if (val > mejorVal) {
+        mejorVal = val;
+        jugada = i;
+      }
+    }
+  }
+  return jugada;
+}
+
 function drawTTT() {
   const tb = document.getElementById('tttTablero'); tb.innerHTML = '';
   ttt.forEach((v, i) => {
@@ -337,12 +399,12 @@ function drawTTT() {
       if (!activo || ttt[i]) return;
       ttt[i] = 'X'; drawTTT();
       let w = checkWin();
-      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'Empate':'¡Ganaste!'; return; }
-      const libres = ttt.map((x, idx) => x===''?idx:null).filter(x=>x!==null);
-      if (libres.length) ttt[libres[Math.floor(Math.random()*libres.length)]] = 'O';
+      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'🤝 ¡Empate!':'🎉 ¡Ganaste!'; return; }
+      const move = mejorJugadaPepita();
+      if (move !== -1) ttt[move] = 'O';
       drawTTT();
       w = checkWin();
-      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'Empate':'Gana Pepita'; }
+      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'🤝 ¡Empate!':'🤖 ¡Gana Pepita!'; }
     };
     tb.appendChild(c);
   });
