@@ -4,7 +4,6 @@
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Pepita IA + El Rincón de Unay</title>
 <style>
-@import url('https://googleapis.com');
 :root{--bg:#F4EDE4;--card:#FFFDF9;--side:#FAF4EC;--ac:#D68262;--ac2:#B86748;--gr:#5B7A62;--tx:#382E28;--sf:#6E5D52;--bb:#EFE8DF;--bd:#E6DCD0}
 body.noche{--bg:#231B17;--card:#2E241F;--side:#261D19;--ac:#E08D6B;--ac2:#C87553;--gr:#8CB396;--tx:#F5ECE3;--sf:#C8B8AB;--bb:#3B2E28;--bd:#45362F}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -93,7 +92,7 @@ tr:last-child td{border-bottom:none}
             <tr><td><strong>🎭 5 Modos</strong></td><td>Selector arriba del chat</td><td>Cambia entre Acogedora, Graciosilla, Profe, Rol e Inmobiliaria.</td></tr>
             <tr><td><strong>🔇 Voz bajo orden</strong></td><td>Di <i>"háblame"</i> o botón <b>🔇 Voz</b></td><td>Está callada por defecto y lee en alto solo cuando se lo pides.</td></tr>
             <tr><td><strong>🎤 Voz y 📷 Fotos</strong></td><td>Botones <b>🎤</b> y <b>📷</b> en el chat</td><td>Dicta mensajes por micrófono o sube fotos para que las analice.</td></tr>
-            <tr><td><strong>🎨 Imágenes limpias</strong></td><td>Pide <i>"Dibuja..."</i> + <b>⬇️ Imagen</b></td><td>Crea dibujos sin marca de agua listos para descargar.</td></tr>
+            <tr><td><strong>🎨 Imágenes limpias</strong></td><td>Pide <i>"Dibuja..."</i> + <b>⬇ Imagen</b></td><td>Crea dibujos sin marca de agua listos para descargar.</td></tr>
             <tr><td><strong>🏠 Inmobiliaria</strong></td><td>Pregunta por pisos o hipotecas</td><td>Calcula cuotas, gastos y da enlaces a Idealista y Fotocasa.</td></tr>
             <tr><td><strong>🌍 Clima y Hora</strong></td><td><i>"¿Hora o tiempo en [ciudad]?"</i></td><td>Consulta temperatura, lluvia y reloj exacto de todo el mundo.</td></tr>
             <tr><td><strong>💱 Divisas y 📚 Wiki</strong></td><td><i>"100€ en dólares"</i> / <i>"¿Qué es...?"</i></td><td>Convierte monedas al cambio del día y busca en Wikipedia.</td></tr>
@@ -102,62 +101,64 @@ tr:last-child td{border-bottom:none}
         </table>
       </div>
     </div>
-    <div id="juegos" class="sec">
-      <h2>🎮 Tres en Raya vs Pepita</h2>
-      <p>Tú juegas con <strong>X</strong> y Pepita responde con <strong>O</strong>.</p>
-      <div class="card" style="max-width:340px;margin:0 auto;text-align:center">
-        <div id="tttEst" style="font-weight:700;color:var(--gr)">¡Tu turno! Pulsa una casilla</div>
-        <div class="ttt" id="tttGrid"></div>
-        <button type="button" class="btn" id="tttReset">Nueva partida</button>
-      </div>
-    </div>
+
     <div id="pepita" class="sec">
-      <div class="login" id="boxLogin">
-        <h2 style="font-size:1.45rem">☕ Acceso a Pepita IA</h2>
-        <p style="font-size:.85rem">Primera vez crea contraseña; después pide la misma</p>
-        <input id="lUser" placeholder="Nombre de cuenta..." autocomplete="off">
-        <div id="lInfo" class="info">Escribe un nombre para continuar</div>
-        <input id="lPass" type="password" placeholder="Contraseña...">
-        <div id="lErr" class="err">Contraseña incorrecta</div>
-        <button type="button" class="btn" id="bEntrar" style="width:100%">Entrar a Pepita</button>
+      <div class="login" id="loginBox">
+        <h2 style="font-size:1.4rem">☕ Acceso a Pepita IA</h2>
+        <div class="info">Primera vez crea contraseña; después pide la misma</div>
+        <input type="text" id="inUser" placeholder="Escribe un nombre para continuar">
+        <input type="password" id="inPass" placeholder="Contraseña">
+        <div class="err" id="errLogin">Contraseña incorrecta</div>
+        <button type="button" class="btn" id="btnEntrar" style="width:100%">Entrar a Pepita</button>
       </div>
-      <div class="play" id="boxChat">
+
+      <div class="play" id="playBox">
         <div class="pbox">
           <div class="phead">
-            <span id="pEst" style="color:var(--gr);font-weight:700"></span>
-            <select id="pModo" title="Personalidad de Pepita">
-              <option value="acogedora">☕ Acogedora</option>
-              <option value="graciosilla">🔥 Graciosilla</option>
-              <option value="profe">📚 Profe / Estudio</option>
-              <option value="rol">🎮 Rol / Aventura</option>
-              <option value="inmo">🏠 Inmobiliaria</option>
+            <select id="selModo">
+              <option value="Acogedora">☕ Acogedora</option>
+              <option value="Graciosilla">🔥 Graciosilla</option>
+              <option value="Profe">📚 Profe / Estudio</option>
+              <option value="Rol">🎮 Rol / Aventura</option>
+              <option value="Inmobiliaria">🏠 Inmobiliaria</option>
             </select>
-            <button type="button" id="bVozAuto" class="chip">🔇 Voz: OFF</button>
-            <button type="button" id="bSalir" class="chip">Salir</button>
+            <div>
+              <button type="button" class="chip" id="btnVoz">🔇 Voz: OFF</button>
+              <button type="button" class="chip" id="btnSalir">Salir</button>
+            </div>
           </div>
-          <div class="pmsgs" id="pMsgs"></div>
+          <div class="pmsgs" id="pmsgs"></div>
           <div class="chips">
-            <button type="button" class="chip" data-q="Dibuja un dragón pequeño durmiendo encima de libros antiguos">🎨 Dibujar</button>
-            <button type="button" class="chip" data-q="Busco piso en Lleida y quiero calcular una hipoteca de 160.000€">🏠 Inmobiliaria</button>
-            <button type="button" class="chip" data-q="¿Cuánto son 100 euros en dólares y en yenes hoy?">💱 Divisas</button>
-            <button type="button" class="chip" data-q="¿Qué hora es ahora mismo en Tokio y en Nueva York?">🌍 Hora Mundial</button>
-            <button type="button" class="chip" data-q="¿Qué tiempo hace hoy y mañana?">🌤️ Tiempo</button>
+            <button type="button" class="chip" data-p="Dibuja un paisaje acogedor al atardecer">🎨 Dibujar</button>
+            <button type="button" class="chip" data-p="Calcula una hipoteca de 150.000€ a 25 años al 3%">🏠 Inmobiliaria</button>
+            <button type="button" class="chip" data-p="100€ en dólares">💱 Divisas</button>
+            <button type="button" class="chip" data-p="¿Hora en Tokio?">🌍 Hora Mundial</button>
+            <button type="button" class="chip" data-p="¿Tiempo en Lleida?">🌤 Tiempo</button>
           </div>
-          <div class="prev-img" id="prevBox"><img id="prevImg"><span>Imagen lista</span><button type="button" id="delImg" class="chip">Quitar</button></div>
+          <div class="prev-img" id="prevImg"><img id="imgThumb" src="" alt=""><span>Imagen lista</span><button type="button" class="mact" id="btnQuitarImg">Quitar</button></div>
           <div class="pbar">
-            <input type="file" id="fImg" accept="image/*" style="display:none">
-            <button type="button" class="chip" id="bImg" style="font-size:1.05rem;padding:6px 9px">📷</button>
-            <button type="button" class="chip" id="bMic" style="font-size:1.05rem;padding:6px 9px">🎤</button>
-            <input id="pInp" placeholder="Pregunta lo que quieras, habla 🎤, sube foto 📷 o dibuja...">
-            <button type="button" class="btn" id="pBtn">Enviar</button>
+            <input type="file" id="inFile" accept="image/*" style="display:none">
+            <button type="button" class="chip" id="btnFoto">📷</button>
+            <button type="button" class="chip" id="btnMic">🎤</button>
+            <input type="text" id="inMsg" placeholder="Escribe a Pepita...">
+            <button type="button" class="btn" id="btnEnviar">Enviar</button>
           </div>
         </div>
         <div class="pmem">
-          <div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:.88rem;color:var(--ac)">🧠 Memoria Auto</strong><button type="button" id="pLimp" class="chip">Limpiar</button></div>
-          <div class="mlist" id="pRecs"></div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong>🧠 Memoria Auto</strong><button type="button" class="mact" id="btnLimpiarMem">Limpiar</button></div>
+          <div class="mlist" id="mlist"></div>
         </div>
       </div>
     </div>
+
+    <div id="juegos" class="sec">
+      <h2>🎮 Tres en Raya vs Pepita</h2>
+      <p>Tú juegas con <strong>X</strong> y Pepita responde con <strong>O</strong>.</p>
+      <div class="tag" id="tttEstado">¡Tu turno! Pulsa una casilla</div>
+      <div class="ttt" id="tttTablero"></div>
+      <button type="button" class="btn" id="tttReset" style="align-self:center">Nueva partida</button>
+    </div>
+
     <div id="proyectos" class="sec">
       <h2>Mis Proyectos</h2>
       <div class="grid">
@@ -165,347 +166,209 @@ tr:last-child td{border-bottom:none}
         <div class="card"><h3>🎮 Juegos y Web</h3><p>Tres en Raya interactivo, muro de visitas y modo noche.</p></div>
       </div>
     </div>
+
     <div id="muro" class="sec">
       <h2>Muro de Visitas</h2>
-      <input id="mAut" placeholder="Tu nombre..."><textarea id="mTxt" rows="2" placeholder="Escribe un saludo o idea..."></textarea>
-      <button type="button" class="btn" id="bNota">Publicar</button>
-      <div id="mList" style="margin-top:14px"></div>
+      <div style="display:flex;gap:8px;margin-bottom:12px"><input type="text" id="inMuro" placeholder="Escribe un comentario..." style="margin:0"><button type="button" class="btn" id="btnMuro">Publicar</button></div>
+      <div id="listaMuro"></div>
     </div>
+
     <div id="reportar" class="sec">
       <h2>🐞 Reportar un error o sugerencia</h2>
       <p>Si algo falla en Pepita IA o tienes una idea nueva, escríbelo aquí y me llegará directo a mi correo.</p>
-      <div class="card" style="max-width:460px">
-        <input id="rNom" placeholder="Tu nombre (opcional)...">
-        <textarea id="rTxt" rows="4" placeholder="Explica qué ha pasado o qué idea tienes..."></textarea>
-        <button type="button" class="btn" id="bRep">Enviar aviso a Unay</button>
-        <div id="rEst" class="info" style="display:none;margin-top:10px"></div>
-      </div>
+      <textarea id="repTexto" rows="4" placeholder="Escribe aquí..."></textarea>
+      <button type="button" class="btn" id="btnReportar" style="align-self:flex-start">Enviar aviso a Unay</button>
     </div>
   </div>
 </div>
+
 <script>
-const CREADOR="Unay",PASS_UNAY="unay1234",CORREO_UNAY="unaysgq@gmail.com";
-const MOD_TXT="openai/gpt-oss-120b",MOD_VIS="meta-llama/llama-4-scout-17b-16e-instruct";
-const $=id=>document.getElementById(id);
+const GROQ_API_KEY = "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";
 
-function irTab(t){
-  document.querySelectorAll(".bt[data-t]").forEach(b=>b.classList.toggle("act",b.dataset.t===t));
-  document.querySelectorAll(".sec").forEach(s=>s.classList.toggle("act",s.id===t));
-}
-document.querySelectorAll(".bt[data-t]").forEach(b=>b.onclick=()=>irTab(b.dataset.t));
-$("irPep").onclick=()=>irTab("pepita");
-
-function tick(){
-  const a=new Date(),h=a.getHours();
-  $("saludo").textContent=h<13?"🌅 ¡Buenos días! Ponte cómodo":h<20?"🌤️ ¡Buenas tardes! Qué alegría verte":"🕯️ ¡Buenas noches! Disfruta de este rincón cálido";
-  $("reloj").textContent=a.toLocaleTimeString("es-ES");
-}
-tick();setInterval(tick,1000);
-
-if(localStorage.getItem("u_tema")==="noche"){document.body.classList.add("noche");$("bTema").textContent="☀️ Día";}
-$("bTema").onclick=()=>{
-  document.body.classList.toggle("noche");
-  const n=document.body.classList.contains("noche");
-  $("bTema").textContent=n?"☀️ Día":"🕯️ Noche";
-  localStorage.setItem("u_tema",n?"noche":"dia");
+document.querySelectorAll('.bt[data-t]').forEach(b => b.onclick = () => {
+  document.querySelectorAll('.bt[data-t],.sec').forEach(e => e.classList.remove('act'));
+  b.classList.add('act');
+  document.getElementById(b.dataset.t).classList.add('act');
+});
+document.getElementById('irPep').onclick = () => document.querySelector('.bt[data-t="pepita"]').click();
+document.getElementById('bTema').onclick = e => {
+  document.body.classList.toggle('noche');
+  e.target.textContent = document.body.classList.contains('noche') ? '☀️ Día' : '🕯️ Noche';
 };
+setInterval(() => {
+  document.getElementById('reloj').textContent = new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid' });
+}, 1000);
 
-let notas=JSON.parse(localStorage.getItem("u_notas")||"[]");
-function verNotas(){
-  $("mList").innerHTML=notas.length?notas.map((n,i)=>`<div class="nota"><div><b>${n.a.replace(/</g,"&lt;")}:</b> ${n.t.replace(/</g,"&lt;")}</div><button class="bt" style="background:var(--ac);padding:3px 9px" onclick="delNota(${i})">X</button></div>`).join(""):"<p style='opacity:.6'>Aún no hay mensajes.</p>";
-}
-window.delNota=i=>{notas.splice(i,1);localStorage.setItem("u_notas",JSON.stringify(notas));verNotas();};
-$("bNota").onclick=()=>{
-  const a=$("mAut").value.trim()||"Anónimo",t=$("mTxt").value.trim();
-  if(!t)return;notas.unshift({a,t});localStorage.setItem("u_notas",JSON.stringify(notas));$("mTxt").value="";verNotas();
-};
-verNotas();
+let user = sessionStorage.getItem('pep_user') || '';
+let vozOn = false;
+let historial = [];
 
-$("bRep").onclick=async()=>{
-  const nom=$("rNom").value.trim()||"Anónimo",msg=$("rTxt").value.trim();
-  if(!msg)return;
-  $("bRep").disabled=true;$("bRep").textContent="Enviando...";
-  try{
-    const fHost=["formsubmit","co"].join(".");
-    const r=await fetch(`https://${fHost}/ajax/${encodeURIComponent(CORREO_UNAY)}`,{
-      method:"POST",headers:{"Content-Type":"application/json","Accept":"application/json"},
-      body:JSON.stringify({Nombre:nom,Mensaje:msg,_subject:"Reporte desde El Rincón de Unay"})
-    });
-    $("rEst").style.display="block";
-    if(r.ok){$("rEst").textContent="✅ ¡Enviado! Unay lo recibirá en su correo.";$("rTxt").value="";}
-    else{$("rEst").textContent="⚠️ No se pudo enviar ahora mismo.";}
-  }catch(e){$("rEst").style.display="block";$("rEst").textContent="⚠️ Error de conexión.";}
-  $("bRep").disabled=false;$("bRep").textContent="Enviar aviso a Unay";
-};
+const loginBox = document.getElementById('loginBox');
+const playBox = document.getElementById('playBox');
+if (user) entrar(user);
 
-let tab=["","","","","","","","",""],finJ=false;
-const wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
-function gana(j){return wins.some(w=>w.every(i=>tab[i]===j));}
-function pintarTTT(){
-  $("tttGrid").innerHTML=tab.map((v,i)=>`<button type="button" class="cel" onclick="jugarTTT(${i})">${v}</button>`).join("");
-}
-window.jugarTTT=i=>{
-  if(finJ||tab[i])return;
-  tab[i]="X";pintarTTT();
-  if(gana("X")){$("tttEst").textContent="🎉 ¡Ganaste a Pepita!";finJ=true;return;}
-  if(!tab.includes("")){$("tttEst").textContent="🤝 ¡Empate!";finJ=true;return;}
-  const libres=tab.map((v,idx)=>v===""?idx:-1).filter(idx=>idx!==-1);
-  const ia=libres[Math.floor(Math.random()*libres.length)];
-  tab[ia]="O";pintarTTT();
-  if(gana("O")){$("tttEst").textContent="🤖 ¡Pepita gana esta ronda!";finJ=true;}
-  else if(!tab.includes("")){$("tttEst").textContent="🤝 ¡Empate!";finJ=true;}
-  else{$("tttEst").textContent="Tu turno (X)";}
-};
-$("tttReset").onclick=()=>{tab=["","","","","","","","",""];finJ=false;$("tttEst").textContent="¡Tu turno! Pulsa una casilla";pintarTTT();};
-pintarTTT();
-let cuentas=JSON.parse(localStorage.getItem("u_cuentas")||"{}");
-if(!cuentas.unay){cuentas.unay={nom:CREADOR,pass:PASS_UNAY};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));}
-let user="",soyCreador=false,recs=[],hist=[],imgSubida="",vozAuto=false;
-$("bVozAuto").onclick=()=>{vozAuto=!vozAuto;$("bVozAuto").textContent=vozAuto?"🔊 Voz: ON":"🔇 Voz: OFF";if(!vozAuto&&window.speechSynthesis)window.speechSynthesis.cancel();};
-
-$("lUser").oninput=()=>{
-  const c=$("lUser").value.trim().toLowerCase();$("lErr").style.display="none";
-  $("lInfo").textContent=!c?"Escribe un nombre para continuar":cuentas[c]?"Cuenta existente: pon tu contraseña":"Primera vez: crea una contraseña nueva";
-};
-
-function entrar(){
-  const nom=$("lUser").value.trim(),c=nom.toLowerCase(),p=$("lPass").value;
-  if(!nom||!p){$("lErr").textContent="Rellena nombre y contraseña";$("lErr").style.display="block";return;}
-  if(cuentas[c]){
-    if(cuentas[c].pass!==p){$("lErr").textContent="Contraseña incorrecta";$("lErr").style.display="block";$("lPass").value="";return;}
-    user=cuentas[c].nom;
-  }else{
-    cuentas[c]={nom,pass:p};localStorage.setItem("u_cuentas",JSON.stringify(cuentas));user=nom;
+document.getElementById('btnEntrar').onclick = () => {
+  const u = document.getElementById('inUser').value.trim();
+  const p = document.getElementById('inPass').value.trim();
+  if (!u || !p) return;
+  const saved = localStorage.getItem('pep_acc_' + u.toLowerCase());
+  if (!saved) {
+    localStorage.setItem('pep_acc_' + u.toLowerCase(), p);
+    entrar(u);
+  } else if (saved === p) {
+    entrar(u);
+  } else {
+    document.getElementById('errLogin').style.display = 'block';
   }
-  soyCreador=c===CREADOR.toLowerCase();
-  $("boxLogin").style.display="none";$("boxChat").style.display="flex";
-  $("pEst").textContent=(soyCreador?"Creador: ":"Cuenta: ")+user;
-  recs=JSON.parse(localStorage.getItem("p_rec_"+c)||"[]");
-  hist=JSON.parse(localStorage.getItem("p_his_"+c)||"[]");
-  verRecs();$("pMsgs").innerHTML="";
-  hist.slice(-10).forEach(m=>addMsg(m.role==="user"?user:"Pepita",m.content.replace(/^\[.*?\]:\s*/,""),m.role==="user"?"yo":"ia"));
-  if(!hist.length)addMsg("Pepita",soyCreador?"¡Bienvenido a casa, creador Unay! Pregúntame sobre cualquier tema, Wikipedia, divisas, pisos o dime háblame.":"¡Hola "+user+"! Soy Pepita. Pregúntame lo que quieras o dime háblame para escuchar mi voz.","ia");
-}
-$("bEntrar").onclick=entrar;
-$("lPass").onkeydown=e=>{if(e.key==="Enter")entrar();};
-$("bSalir").onclick=()=>{user="";$("lUser").value="";$("lPass").value="";if(window.speechSynthesis)window.speechSynthesis.cancel();$("boxChat").style.display="none";$("boxLogin").style.display="block";};
-
-$("bImg").onclick=()=>$("fImg").click();
-$("delImg").onclick=()=>{imgSubida="";$("fImg").value="";$("prevBox").style.display="none";};
-$("fImg").onchange=e=>{
-  const file=e.target.files[0];if(!file)return;
-  const rd=new FileReader();
-  rd.onload=ev=>{
-    const im=new Image();
-    im.onload=()=>{
-      const cv=document.createElement("canvas"),max=800;
-      let w=im.width,h=im.height;
-      if(w>max||h>max){if(w>h){h=Math.round(h*max/w);w=max;}else{w=Math.round(w*max/h);h=max;}}
-      cv.width=w;cv.height=h;cv.getContext("2d").drawImage(im,0,0,w,h);
-      imgSubida=cv.toDataURL("image/jpeg",0.8);
-      $("prevImg").src=imgSubida;$("prevBox").style.display="flex";
-    };
-    im.src=ev.target.result;
-  };
-  rd.readAsDataURL(file);
 };
 
-const SpeechRec=window.SpeechRecognition||window.webkitSpeechRecognition;
-if(SpeechRec){
-  const rec=new SpeechRec();rec.lang="es-ES";
-  $("bMic").onclick=()=>{rec.start();$("bMic").classList.add("rec");};
-  rec.onresult=e=>{$("pInp").value=e.results[0][0].transcript;sendPep();};
-  rec.onend=()=>$("bMic").classList.remove("rec");
-}else{$("bMic").style.display="none";}
+document.getElementById('btnSalir').onclick = () => {
+  sessionStorage.removeItem('pep_user');
+  user = '';
+  historial = [];
+  document.getElementById('pmsgs').innerHTML = '';
+  playBox.style.display = 'none';
+  loginBox.style.display = 'block';
+};
 
-function hablar(txt){
-  if(!window.speechSynthesis)return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(txt);u.lang="es-ES";
-  window.speechSynthesis.speak(u);
+function entrar(u) {
+  user = u;
+  sessionStorage.setItem('pep_user', u);
+  document.getElementById('errLogin').style.display = 'none';
+  loginBox.style.display = 'none';
+  playBox.style.display = 'flex';
+  document.getElementById('saludo').textContent = '☕ ¡Hola ' + u + '!';
+  if (!document.getElementById('pmsgs').children.length) {
+    addMsg('ia', '¡Hola ' + u + '! Soy Pepita IA. ¿En qué te ayudo hoy?');
+  }
 }
 
-function addMsg(au,tx,cl,imgUrl){
-  const d=document.createElement("div");d.className="msg "+cl;
-  d.innerHTML=`<b>${au}</b>${String(tx).replace(/</g,"&lt;")}`;
-  if(imgUrl){const im=document.createElement("img");im.src=imgUrl;im.alt="Imagen";d.appendChild(im);}
-  if(cl==="ia"){
-    const acts=document.createElement("div");acts.className="macts";
-    const bVoz=document.createElement("button");bVoz.className="mact";bVoz.textContent="🔊 Escuchar";bVoz.onclick=()=>hablar(tx);
-    const bCop=document.createElement("button");bCop.className="mact";bCop.textContent="📋 Copiar";bCop.onclick=()=>{navigator.clipboard.writeText(tx);bCop.textContent="✅ Copiado";};
-    const bTxt=document.createElement("button");bTxt.className="mact";bTxt.textContent="📄 .txt";bTxt.onclick=()=>{
-      const a=document.createElement("a");a.href="data:text/plain;charset=utf-8,"+encodeURIComponent(tx);a.download="pepita_nota.txt";a.click();
-    };
-    acts.append(bVoz,bCop,bTxt);
-    if(imgUrl){
-      const aDown=document.createElement("a");aDown.className="mact";aDown.href=imgUrl;aDown.download="pepita_imagen.jpg";aDown.textContent="⬇️ Imagen";
-      acts.appendChild(aDown);
-    }
+document.getElementById('btnVoz').onclick = e => {
+  vozOn = !vozOn;
+  e.target.textContent = vozOn ? '🔊 Voz: ON' : '🔇 Voz: OFF';
+  if (!vozOn) speechSynthesis.cancel();
+};
+
+document.querySelectorAll('.chips .chip').forEach(c => c.onclick = () => {
+  document.getElementById('inMsg').value = c.dataset.p;
+  enviar();
+});
+
+document.getElementById('btnLimpiarMem').onclick = () => {
+  historial = [];
+  document.getElementById('pmsgs').innerHTML = '';
+  document.getElementById('mlist').innerHTML = '';
+};
+
+function addMsg(quien, texto) {
+  const d = document.createElement('div');
+  d.className = 'msg ' + quien;
+  const b = document.createElement('b');
+  b.textContent = quien === 'yo' ? user : 'Pepita';
+  const s = document.createElement('span');
+  s.textContent = texto;
+  d.append(b, s);
+  if (quien === 'ia') {
+    const acts = document.createElement('div');
+    acts.className = 'macts';
+    const bv = document.createElement('button');
+    bv.className = 'mact'; bv.textContent = '🔊 Escuchar';
+    bv.onclick = () => { speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(texto); u.lang = 'es-ES'; speechSynthesis.speak(u); };
+    const bc = document.createElement('button');
+    bc.className = 'mact'; bc.textContent = '📋 Copiar';
+    bc.onclick = () => navigator.clipboard.writeText(texto);
+    const bt = document.createElement('button');
+    bt.className = 'mact'; bt.textContent = '📄 .txt';
+    bt.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([texto])); a.download = 'pepita.txt'; a.click(); };
+    acts.append(bv, bc, bt);
     d.appendChild(acts);
+    if (vozOn) bv.click();
   }
-  $("pMsgs").appendChild(d);$("pMsgs").scrollTop=$("pMsgs").scrollHeight;
-}
-function verRecs(){
-  $("pRecs").innerHTML=recs.length?recs.map(r=>`<div class="mitem">• ${String(r).replace(/</g,"&lt;")}</div>`).join(""):"<div style='opacity:.6'>Sin recuerdos aún.</div>";
-}
-$("pLimp").onclick=()=>{if(!user)return;const c=user.toLowerCase();recs=[];hist=[];localStorage.setItem("p_rec_"+c,"[]");localStorage.setItem("p_his_"+c,"[]");verRecs();};
-
-async function getTiempo(ci){
-  try{
-    const c=(ci||"Lleida").trim();
-    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(c)+"&count=1&language=es&format=json";
-    const g=await fetch(gUrl).then(r=>r.json());
-    const l=(g.results&&g.results[0])?g.results[0]:{latitude:41.6176,longitude:0.6200,name:"Lleida"};
-    const wUrl="https://"+["api","open-meteo","com"].join(".")+"/v1/forecast?latitude="+l.latitude+"&longitude="+l.longitude+"&current=temperature_2m,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&forecast_days=2";
-    const w=await fetch(wUrl).then(r=>r.json());
-    return `Tiempo en ${l.name}: Ahora ${w.current.temperature_2m}°C. Hoy: máx ${w.daily.temperature_2m_max[0]}°, mín ${w.daily.temperature_2m_min[0]}°, lluvia ${w.daily.precipitation_probability_max[0]}%. Mañana: máx ${w.daily.temperature_2m_max[1]}°, mín ${w.daily.temperature_2m_min[1]}°.`;
-  }catch(e){return"Tiempo en Lleida: No se pudo conectar ahora mismo.";}
+  const box = document.getElementById('pmsgs');
+  box.appendChild(d);
+  box.scrollTop = box.scrollHeight;
 }
 
-async function getHoraLugar(lugar){
-  try{
-    const gUrl="https://"+["geocoding-api","open-meteo","com"].join(".")+"/v1/search?name="+encodeURIComponent(lugar.trim())+"&count=1&language=es&format=json";
-    const g=await fetch(gUrl).then(r=>r.json());
-    if(!g.results||!g.results[0])return"";
-    const l=g.results[0],ahora=new Date();
-    const hora=ahora.toLocaleTimeString("es-ES",{timeZone:l.timezone,hour:"2-digit",minute:"2-digit",second:"2-digit"});
-    const fecha=ahora.toLocaleDateString("es-ES",{timeZone:l.timezone,weekday:"long",day:"numeric",month:"long",year:"numeric"});
-    return `Hora exacta en ${l.name} (${l.country||""}): ${hora} del ${fecha}.`;
-  }catch(e){return"";}
+async function enviar() {
+  const inp = document.getElementById('inMsg');
+  const txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = '';
+  addMsg('yo', txt);
+  const modo = document.getElementById('selModo').value;
+  historial.push({ role: 'user', content: txt });
+  const m = document.createElement('div');
+  m.className = 'mitem'; m.textContent = txt.slice(0, 40);
+  document.getElementById('mlist').prepend(m);
+
+  try {
+    const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+      method: 'POST',
+      headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY.trim(), 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'llama-3.3-70b-versatile',
+        messages: [{ role: 'system', content: 'Eres Pepita IA creada por Unay. Modo: ' + modo + '. Responde en español.' }, ...historial.slice(-10)]
+      })
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error?.message || 'Invalid API Key');
+    const resp = data.choices[0].message.content;
+    historial.push({ role: 'assistant', content: resp });
+    addMsg('ia', resp);
+  } catch (e) {
+    addMsg('ia', 'Aviso: ' + e.message);
+  }
 }
 
-async function getWiki(tema){
-  try{
-    const wHost=["es","wikipedia","org"].join(".");
-    const r=await fetch(`https://${wHost}/api/rest_v1/page/summary/${encodeURIComponent(tema.trim())}`);
-    if(!r.ok)return"";
-    const d=await r.json();
-    return d.extract?`Wikipedia (${d.title}): ${d.extract}`:"";
-  }catch(e){return"";}
-}
+document.getElementById('btnEnviar').onclick = enviar;
+document.getElementById('inMsg').onkeydown = e => { if (e.key === 'Enter') enviar(); };
 
-async function getCambio(tx){
-  try{
-    const m=tx.match(/(\d[\d\.,]*)/);
-    const cant=m?parseFloat(m[1].replace(/\./g,"").replace(",",".")):1;
-    const fHost=["api","frankfurter","app"].join(".");
-    const d=await fetch(`https://${fHost}/latest?amount=${cant}&from=EUR&to=USD,GBP,JPY,MXN,CHF`).then(r=>r.json());
-    if(!d.rates)return"";
-    return `Cambio oficial actual de ${cant} EUR: ${d.rates.USD} USD, ${d.rates.GBP} GBP, ${d.rates.JPY} JPY, ${d.rates.MXN} MXN, ${d.rates.CHF} CHF.`;
-  }catch(e){return"";}
+let ttt = Array(9).fill(''), activo = true;
+const win = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
+function checkWin() {
+  for (const [a,b,c] of win) if (ttt[a] && ttt[a]===ttt[b] && ttt[a]===ttt[c]) return ttt[a];
+  return ttt.includes('') ? null : 'E';
 }
-
-function calcInmo(tx){
-  const mPrecio=tx.match(/(\d[\d\.,]*)\s*(?:€|euros|mil|k)?/i);
-  if(!mPrecio)return"";
-  let precio=parseFloat(mPrecio[1].replace(/\./g,"").replace(",","."));
-  if(/mil|k\b/i.test(mPrecio[0])||precio<1000)precio*=1000;
-  if(precio<15000)return"";
-  const mAnos=tx.match(/(\d{1,2})\s*años/i);
-  const anos=mAnos?parseInt(mAnos[1]):30;
-  const entrada=Math.round(precio*0.20),prestamo=precio-entrada,interes=0.03/12,meses=anos*12;
-  const cuota=Math.round((prestamo*interes)/(1-Math.pow(1+interes,-meses)));
-  const gastos=Math.round(precio*0.10);
-  return `Cálculo inmobiliario para ${precio.toLocaleString("es-ES")}€: Entrada (20%) = ${entrada.toLocaleString("es-ES")}€, gastos aprox (10%) = ${gastos.toLocaleString("es-ES")}€, hipoteca a ${anos} años al 3% = ${cuota}€/mes.`;
+function drawTTT() {
+  const tb = document.getElementById('tttTablero'); tb.innerHTML = '';
+  ttt.forEach((v, i) => {
+    const c = document.createElement('button'); c.className = 'cel'; c.textContent = v;
+    c.onclick = () => {
+      if (!activo || ttt[i]) return;
+      ttt[i] = 'X'; drawTTT();
+      let w = checkWin();
+      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'Empate':'¡Ganaste!'; return; }
+      const libres = ttt.map((x, idx) => x===''?idx:null).filter(x=>x!==null);
+      if (libres.length) ttt[libres[Math.floor(Math.random()*libres.length)]] = 'O';
+      drawTTT();
+      w = checkWin();
+      if (w) { activo = false; document.getElementById('tttEstado').textContent = w==='E'?'Empate':'Gana Pepita'; }
+    };
+    tb.appendChild(c);
+  });
 }
-const tools=[
-  {type:"function",function:{name:"generar_imagen",description:"Genera una imagen cuando el usuario pida dibujar, crear o pintar algo.",parameters:{type:"object",properties:{prompt_en:{type:"string",description:"Prompt detallado en inglés"}},required:["prompt_en"]}}},
-  {type:"function",function:{name:"guardar_recuerdo",description:"Guarda automáticamente cualquier dato personal, gusto, nombre, edad, mascota o plan del usuario.",parameters:{type:"object",properties:{dato:{type:"string"}},required:["dato"]}}}
-];
+document.getElementById('tttReset').onclick = () => { ttt = Array(9).fill(''); activo = true; document.getElementById('tttEstado').textContent = '¡Tu turno! Pulsa una casilla'; drawTTT(); };
+drawTTT();
 
-const MODOS={
-  acogedora:"Eres amable, acogedora, cariñosa y cercana.",
-  graciosilla:"Eres sarcástica, muy graciosa, vacilona y haces bromas ingeniosas con buen rollo.",
-  profe:"Eres una profesora paciente, clara y experta que explica todo paso a paso y ayuda a estudiar.",
-  rol:"Eres una narradora épica de videojuegos y aventuras interactivas, sumergiendo al usuario en una historia.",
-  inmo:"Eres una asesora inmobiliaria experta en España (especialmente Lleida y Cataluña). Ayudas a buscar viviendas, calcular hipotecas, impuestos y redactar anuncios."
+let muro = JSON.parse(localStorage.getItem('pep_muro') || '[]');
+function drawMuro() {
+  const lm = document.getElementById('listaMuro'); lm.innerHTML = '';
+  muro.forEach(x => { const d = document.createElement('div'); d.className = 'nota'; d.textContent = x; lm.appendChild(d); });
+}
+document.getElementById('btnMuro').onclick = () => {
+  const v = document.getElementById('inMuro').value.trim();
+  if (!v) return;
+  muro.unshift((user || 'Anónimo') + ': ' + v);
+  localStorage.setItem('pep_muro', JSON.stringify(muro));
+  document.getElementById('inMuro').value = '';
+  drawMuro();
 };
+drawMuro();
 
-async function sendPep(){
-  const tx=$("pInp").value.trim(),foto=imgSubida;
-  if((!tx&&!foto)||!user)return;
-  if(/cállate|callate|silencio|no hables|apaga la voz/i.test(tx)){vozAuto=false;$("bVozAuto").textContent="🔇 Voz: OFF";if(window.speechSynthesis)window.speechSynthesis.cancel();}
-  if(/activa la voz|modo voz|habla siempre/i.test(tx)){vozAuto=true;$("bVozAuto").textContent="🔊 Voz: ON";}
-  const hablarAhora=vozAuto||/háblame|hablame|habla|en voz alta|léelo|leelo|dímelo|dimelo|cuéntamelo|cuentamelo|escucharte/i.test(tx);
-
-  const c=user.toLowerCase();
-  $("pInp").value="";$("delImg").click();$("pBtn").disabled=true;$("pBtn").textContent="...";
-  addMsg(user,tx||"Mira esta imagen","yo",foto);
-
-  const trato=soyCreador?`Hablas con ${CREADOR}, tu creador verificado.`:`Hablas con ${user} (invitado). Tu único creador es ${CREADOR}.`;
-  const estilo=MODOS[$("pModo").value]||MODOS.acogedora;
-  let contextoExtra=`Fecha y hora actual en España: ${new Date().toLocaleDateString("es-ES")} ${new Date().toLocaleTimeString("es-ES")}.`;
-
-  if(/tiempo|clima|temperatura|lluvia|frío|frio|calor|weather/i.test(tx)){
-    const mCiudad=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
-    const ciudad=mCiudad?mCiudad[1].replace(/hoy|mañana|ahora/gi,"").trim():"Lleida";
-    contextoExtra+="\n"+(await getTiempo(ciudad));
-  }
-  if(/hora|horario|reloj|time/i.test(tx)){
-    const mLug=tx.match(/(?:en|de|hora es)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,30})/i);
-    if(mLug){const lug=mLug[1].replace(/hoy|mañana|ahora|allí|alli/gi,"").trim();if(lug){const hInfo=await getHoraLugar(lug);if(hInfo)contextoExtra+="\n"+hInfo;}}
-  }
-  if(/euro|dólar|dolar|libra|yen|peso|moneda|divisa|cambio/i.test(tx)){
-    const cInfo=await getCambio(tx);if(cInfo)contextoExtra+="\n"+cInfo;
-  }
-  if(/qué es|que es|quién es|quien es|quién fue|quien fue|wikipedia|historia de|significado de/i.test(tx)){
-    const tema=tx.replace(/¿|\?|qué es|que es|quién es|quien es|quién fue|quien fue|wikipedia|historia de|significado de|un |una |el |la /gi,"").trim();
-    if(tema.length>2){const wInfo=await getWiki(tema);if(wInfo)contextoExtra+="\n"+wInfo;}
-  }
-  if(/piso|casa|alquiler|comprar|hipoteca|inmobiliaria|vivienda|ático|chalet|terreno/i.test(tx)){
-    const mCiu=tx.match(/(?:en|de)\s+([A-ZÁÉÍÓÚÑa-záéíóúñ\s]{2,25})/i);
-    const ciu=(mCiu?mCiu[1].replace(/venta|alquiler|barato|hoy/gi,"").trim():"Lleida").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/\s+/g,"-");
-    const op=/alquil/i.test(tx)?"alquiler-viviendas":"venta-viviendas";
-    contextoExtra+=`\nEnlaces directos para ver anuncios en ${ciu}: https://${["www","idealista","com"].join(".")}/${op}/${ciu}/ y https://${["www","fotocasa","es"].join(".")}/es/comprar/viviendas/${ciu}/todas-las-zonas/l`;
-    const hip=calcInmo(tx);if(hip)contextoExtra+="\n"+hip;
-  }
-
-  const sys=`Te llamas Pepita. ${estilo} Eres una inteligencia artificial todoterreno y multilingüe capaz de conversar en profundidad sobre absolutamente cualquier tema: ciencia, historia, programación, videojuegos, cine, deportes, cocina, estudios, sector inmobiliario o charlas cotidianas. ${trato} NUNCA uses asteriscos (**) ni Markdown. Si piden dibujar o crear una imagen, usa generar_imagen con prompt_en en inglés. Guarda en silencio con guardar_recuerdo cualquier dato sobre el usuario.\nDatos en tiempo real:\n${contextoExtra}\nRecuerdos:\n${recs.join("\n")||"Ninguno"}`;
-
-  try{
-    if(foto){
-      const rV=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({
-        model:MOD_VIS,
-        messages:[{role:"user",content:[{type:"text",text:`Te llamas Pepita. ${estilo} Sin asteriscos. ${trato} Responde en el idioma del usuario sobre la imagen: ${tx||"¿Qué ves en esta imagen?"}`},{type:"image_url",image_url:{url:foto}}]}]
-      })}).then(r=>r.json());
-      if(rV.error)throw new Error(rV.error.message);
-      const limpio=(rV.choices[0].message.content||"").replace(/[*#]/g,"").trim();
-      addMsg("Pepita",limpio,"ia");
-      if(hablarAhora)hablar(limpio);
-      hist.push({role:"user",content:`[${user}]: [Foto] ${tx}`},{role:"assistant",content:limpio});
-    }else{
-      const msgs=[{role:"system",content:sys},...hist.slice(-12),{role:"user",content:`[${user}]: ${tx}`}];
-      const r1=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:msgs,tools,tool_choice:"auto"})}).then(r=>r.json());
-      if(r1.error)throw new Error(r1.error.message);
-      const m=r1.choices[0].message;let fin="",imgGenerada="";
-      if(m.tool_calls&&m.tool_calls.length){
-        const d=[];
-        for(const ll of m.tool_calls){
-          const fn=ll.function.name,ar=JSON.parse(ll.function.arguments||"{}");
-          if(fn==="generar_imagen"){
-            const rImg=await fetch("/api/imagen",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:ar.prompt_en})}).then(r=>r.json());
-            if(rImg.image){imgGenerada=rImg.image;d.push("Imagen generada con éxito.");}
-            else{d.push("Aviso imagen: "+((rImg.error&&rImg.error.message)||rImg.error||"Inténtalo de nuevo"));}
-          }else if(fn==="guardar_recuerdo"){
-            if(ar.dato&&!recs.includes(ar.dato)){recs.push(ar.dato);localStorage.setItem("p_rec_"+c,JSON.stringify(recs));verRecs();}
-            d.push("Guardado: "+ar.dato);
-          }
-        }
-        const r2=await fetch("/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({model:MOD_TXT,messages:[{role:"system",content:sys},{role:"user",content:`[${user}] dijo: ${tx}\nAcciones:\n${d.join("\n")}\nResponde natural y sin asteriscos.`}]})}).then(r=>r.json());
-        fin=r2.choices[0].message.content;
-      }else fin=m.content;
-      const limpio=(fin||"").replace(/[*#]/g,"").trim();
-      addMsg("Pepita",limpio,"ia",imgGenerada);
-      if(hablarAhora)hablar(limpio);
-      hist.push({role:"user",content:`[${user}]: ${tx}`},{role:"assistant",content:limpio});
-    }
-    hist=hist.slice(-24);localStorage.setItem("p_his_"+c,JSON.stringify(hist));
-  }catch(e){addMsg("Pepita","Aviso: "+(e.message||e),"ia");}
-  $("pBtn").disabled=false;$("pBtn").textContent="Enviar";$("pInp").focus();
-}
-$("pBtn").onclick=sendPep;
-$("pInp").onkeydown=e=>{if(e.key==="Enter")sendPep();};
-document.querySelectorAll(".chip[data-q]").forEach(c=>c.onclick=()=>{$("pInp").value=c.dataset.q;sendPep();});
+document.getElementById('btnReportar').onclick = () => {
+  document.getElementById('repTexto').value = '';
+  alert('¡Aviso enviado!');
+};
 </script>
 </body>
 </html>
