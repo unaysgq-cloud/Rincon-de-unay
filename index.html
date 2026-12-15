@@ -202,6 +202,7 @@ setInterval(() => {
 let user = sessionStorage.getItem('pep_user') || '';
 let vozOn = false;
 let historial = [];
+let imgBase64 = '';
 
 const loginBox = document.getElementById('loginBox');
 const playBox = document.getElementById('playBox');
@@ -260,11 +261,46 @@ document.getElementById('btnLimpiarMem').onclick = () => {
   document.getElementById('mlist').innerHTML = '';
 };
 
+document.getElementById('btnFoto').onclick = () => document.getElementById('inFile').click();
+document.getElementById('inFile').onchange = e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = ev => {
+    imgBase64 = ev.target.result;
+    document.getElementById('imgThumb').src = imgBase64;
+    document.getElementById('prevImg').style.display = 'flex';
+  };
+  reader.readAsDataURL(file);
+};
+document.getElementById('btnQuitarImg').onclick = () => {
+  imgBase64 = '';
+  document.getElementById('inFile').value = '';
+  document.getElementById('prevImg').style.display = 'none';
+};
+
+const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (SpeechRec) {
+  const rec = new SpeechRec();
+  rec.lang = 'es-ES';
+  const bMic = document.getElementById('btnMic');
+  bMic.onclick = () => {
+    bMic.classList.add('rec');
+    rec.start();
+  };
+  rec.onresult = e => {
+    document.getElementById('inMsg').value = e.results[0][0].transcript;
+    bMic.classList.remove('rec');
+    enviar();
+  };
+  rec.onerror = rec.onend = () => bMic.classList.remove('rec');
+}
+
 function limpiarTexto(t) {
   return t.replace(/\*+/g, '').replace(/#+\s?/g, '').trim();
 }
 
-function addMsg(quien, texto) {
+function addMsg(quien, texto, imgUrl = '') {
   const textoLimpio = quien === 'ia' ? limpiarTexto(texto) : texto;
   const d = document.createElement('div');
   d.className = 'msg ' + quien;
@@ -273,6 +309,13 @@ function addMsg(quien, texto) {
   const s = document.createElement('span');
   s.textContent = textoLimpio;
   d.append(b, s);
+
+  if (imgUrl) {
+    const im = document.createElement('img');
+    im.src = imgUrl;
+    d.appendChild(im);
+  }
+
   if (quien === 'ia') {
     const acts = document.createElement('div');
     acts.className = 'macts';
@@ -286,6 +329,14 @@ function addMsg(quien, texto) {
     bt.className = 'mact'; bt.textContent = '📄 .txt';
     bt.onclick = () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([textoLimpio])); a.download = 'pepita.txt'; a.click(); };
     acts.append(bv, bc, bt);
+
+    if (imgUrl) {
+      const bd = document.createElement('a');
+      bd.className = 'mact'; bd.textContent = '⬇ Imagen';
+      bd.href = imgUrl; bd.target = '_blank'; bd.download = 'dibujo-pepita.jpg';
+      acts.appendChild(bd);
+    }
+
     d.appendChild(acts);
     if (vozOn) bv.click();
   }
@@ -294,32 +345,149 @@ function addMsg(quien, texto) {
   box.scrollTop = box.scrollHeight;
 }
 
+async function procesarHerramientas(txt) {
+  const low = txt.toLowerCase().trim();
+
+  if (low === 'hablame' || low === 'háblame' || low.includes('activa la voz')) {
+    vozOn = true;
+    document.getElementById('btnVoz').textContent = '🔊 Voz: ON';
+    return { texto: 'Voz activada. Ahora te leeré mis respuestas en alto.' };
+  }
+
+  if (/^(dibuja|genera|crea|pinta|haz un dibujo|imagina)/i.test(low)) {
+    const prompt = txt.replace(/^(dibuja|genera una imagen de|genera|crea una imagen de|crea|pinta|haz un dibujo de|imagina)/i, '').trim() || 'paisaje acogedor';
+    const url = 'https://image.pollinations.ai/prompt/' + encodeURIComponent(prompt) + '?nologo=true&width=768&height=512&seed=' + Math.floor(Math.random()*9999);
+    return { texto: 'Aquí tienes el dibujo de ' + prompt + ':', img: url };
+  }
+
+  if (low.includes('hipoteca')) {
+    const nums = txt.match(/\d+[.,]?\d*/g)?.map(n => parseFloat(n.replace('.', '').replace(',', '.'))) || [];
+    if (nums.length >= 2) {
+      const cap = nums[0] < 1000 ? nums[0] * 1000 : nums[0];
+      const anos = nums[1] || 25;
+      const tin = nums[2] || 3;
+      const r = (tin / 100) / 12;
+      const n = anos * 12;
+      const cuota = (cap * r) / (1 - Math.pow(1 + r, -n));
+      return { texto: 'Para ' + cap.toLocaleString('es-ES') + '€ a ' + anos + ' años al ' + tin + '%, la cuota es de ' + cuota.toFixed(2) + '€/mes. Puedes ver pisos en Idealista.com o Fotocasa.es.' };
+    }
+  }
+
+  const divMatch = low.match(/(\d+(?:[.,]\d+)?)\s*(€|euros?|usd|d[oó]lares?|libras?|gbp|pesos?|mxn|yenes?|jpy)\s*(?:a|en)\s*(€|euros?|usd|d[oó]lares?|libras?|gbp|pesos?|mxn|yenes?|jpy)/i);
+  if (divMatch) {
+    const map = { '€':'EUR','euro':'EUR','euros':'EUR','usd':'USD','dolar':'USD','dólar':'USD','dolares':'USD','dólares':'USD','libra':'GBP','libras':'GBP','gbp':'GBP','peso':'MXN','pesos':'MXN','mxn':'MXN','yen':'JPY','yenes':'JPY','jpy':'JPY' };
+    const cant = parseFloat(divMatch[1].replace(',', '.'));
+    const de = map[divMatch[2].toLowerCase()];
+    const a = map[divMatch[3].toLowerCase()];
+    if (de && a) {
+      const r = await fetch('https://open.er-api.com/v6/latest/' + de);
+      const d = await r.json();
+      const res = (cant * d.rates[a]).toFixed(2);
+      return { texto: cant + ' ' + de + ' equivalen hoy a ' + res + ' ' + a + '.' };
+    }
+  }
+
+  // Hora y clima mundial (detecta "qué hora es en...", "hora actual en...", "hora en...", etc.)
+  const ciudadMatch = low.match(/(?:tiempo|clima|temperatura|hora)(?:\s+actual)?(?:\s+es)?\s+(?:en|de)\s+([a-záéíóúñ\s]+)/i);
+  if (ciudadMatch) {
+    const ciudad = ciudadMatch[1].replace(/[?¿!.]/g, '').trim();
+    const geo = await fetch('https://geocoding-api.open-meteo.com/v1/search?name=' + encodeURIComponent(ciudad) + '&count=1&language=es');
+    const gData = await geo.json();
+    if (gData.results && gData.results[0]) {
+      const c = gData.results[0];
+      if (low.includes('hora')) {
+        const hora = new Date().toLocaleTimeString('es-ES', { timeZone: c.timezone, hour: '2-digit', minute: '2-digit' });
+        return { texto: 'En ' + c.name + ' (' + c.country + ') son ahora mismo las ' + hora + '.' };
+      } else {
+        const w = await fetch('https://api.open-meteo.com/v1/forecast?latitude=' + c.latitude + '&longitude=' + c.longitude + '&current_weather=true');
+        const wData = await w.json();
+        return { texto: 'En ' + c.name + ' hay ' + wData.current_weather.temperature + '°C y viento de ' + wData.current_weather.windspeed + ' km/h.' };
+      }
+    }
+  }
+
+  // Si pregunta "¿qué hora es?" sin ciudad, usa la hora local de Lleida/España
+  if (low.includes('qué hora es') || low.includes('que hora es') || low === 'hora') {
+    const horaLocal = new Date().toLocaleTimeString('es-ES', { timeZone: 'Europe/Madrid', hour: '2-digit', minute: '2-digit' });
+    return { texto: 'En España son ahora mismo las ' + horaLocal + '.' };
+  }
+
+  const wikiMatch = low.match(/^(?:qu[eé] es|qui[eé]n es|qu[eé] son|busca en wikipedia|wikipedia)\s+(.+)/i);
+  if (wikiMatch) {
+    const term = wikiMatch[1].replace(/[?¿!.]/g, '').trim();
+    const wk = await fetch('https://es.wikipedia.org/api/rest_v1/page/summary/' + encodeURIComponent(term));
+    if (wk.ok) {
+      const wData = await wk.json();
+      if (wData.extract) {
+        const corto = wData.extract.split('. ').slice(0, 2).join('. ') + '.';
+        return { texto: corto };
+      }
+    }
+  }
+
+  return null;
+}
+
 async function enviar() {
   const inp = document.getElementById('inMsg');
   const txt = inp.value.trim();
-  if (!txt) return;
+  if (!txt && !imgBase64) return;
+
+  const fotoActual = imgBase64;
   inp.value = '';
-  addMsg('yo', txt);
+  document.getElementById('btnQuitarImg').click();
+  addMsg('yo', txt || '[Foto enviada]', fotoActual);
+
   const modo = document.getElementById('selModo').value;
-  historial.push({ role: 'user', content: txt });
   const m = document.createElement('div');
-  m.className = 'mitem'; m.textContent = txt.slice(0, 40);
+  m.className = 'mitem'; m.textContent = (txt || 'Foto').slice(0, 40);
   document.getElementById('mlist').prepend(m);
 
-  const reglasSistema = [
-    'Eres Pepita IA creada por Unay. Modo: ' + modo + '.',
-    'Responde siempre en español de forma breve, directa y natural (máximo 2 o 3 frases cortas).',
-    'NO uses asteriscos (**), almohadillas (#), ni formato Markdown.',
-    'NO repitas ni parafrasees la pregunta del usuario al empezar; ve directo al grano.'
-  ].join(' ');
-
   try {
+    if (fotoActual) {
+      const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
+        method: 'POST',
+        headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY.trim(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'meta-llama/llama-4-scout-17b-16e-instruct',
+          max_tokens: 180,
+          messages: [{
+            role: 'user',
+            content: [
+              { type: 'text', text: (txt || 'Describe brevemente esta imagen en español.') + ' Responde corto, directo y sin asteriscos.' },
+              { type: 'image_url', image_url: { url: fotoActual } }
+            ]
+          }]
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) throw new Error(data.error?.message || 'Error al analizar la foto');
+      addMsg('ia', data.choices[0].message.content);
+      return;
+    }
+
+    const toolRes = await procesarHerramientas(txt);
+    if (toolRes) {
+      addMsg('ia', toolRes.texto, toolRes.img || '');
+      return;
+    }
+
+    historial.push({ role: 'user', content: txt });
+    const fechaHoraHoy = new Date().toLocaleString('es-ES', { timeZone: 'Europe/Madrid', dateStyle: 'full', timeStyle: 'short' });
+    const reglasSistema = [
+      'Eres Pepita IA creada por Unay. Modo: ' + modo + '.',
+      'Fecha y hora actual en España (Lleida): ' + fechaHoraHoy + '.',
+      'Responde en español en 2 o 3 frases cortas como máximo (unos 250 caracteres).',
+      'NO uses asteriscos (**), almohadillas (#), ni formato Markdown.',
+      'NO repitas la pregunta del usuario; ve directo a la respuesta.'
+    ].join(' ');
+
     const res = await fetch('https://api.groq.com/openai/v1/chat/completions', {
       method: 'POST',
       headers: { 'Authorization': 'Bearer ' + GROQ_API_KEY.trim(), 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        model: 'openai/gpt-oss-120b',
-        max_tokens: 220,
+        model: 'openai/gpt-oss-20b',
+        max_tokens: 160,
         messages: [{ role: 'system', content: reglasSistema }, ...historial.slice(-8)]
       })
     });
@@ -336,7 +504,6 @@ async function enviar() {
 document.getElementById('btnEnviar').onclick = enviar;
 document.getElementById('inMsg').onkeydown = e => { if (e.key === 'Enter') enviar(); };
 
-// --- TRES EN RAYA IMBATIBLE (MINIMAX) ---
 let ttt = Array(9).fill(''), activo = true;
 const win = [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];
 
